@@ -35,6 +35,13 @@
            Order: general + CJK first (JP prioritised), then world scripts,
            historic scripts, symbols / math / music, colour emoji, system fallbacks. */
         --font-glyph:"Noto Sans","Noto Sans JP","Noto Sans KR","Noto Sans SC","Noto Sans TC","Noto Sans HK","Noto Serif JP","Noto Serif KR","Noto Serif SC","Noto Serif TC","Noto Sans Arabic","Noto Nastaliq Urdu","Noto Sans Armenian","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans Ethiopic","Noto Sans Georgian","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Hebrew","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Oriya","Noto Sans Sinhala","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Thai","Noto Sans Khmer","Noto Sans Lao","Noto Sans Myanmar","Noto Serif Tibetan","Noto Sans Balinese","Noto Sans Batak","Noto Sans Buginese","Noto Sans Buhid","Noto Sans Cham","Noto Sans Hanunoo","Noto Sans Javanese","Noto Sans Lepcha","Noto Sans Limbu","Noto Sans Lisu","Noto Sans Rejang","Noto Sans Sundanese","Noto Sans Tagalog","Noto Sans Tagbanwa","Noto Sans Tai Le","Noto Sans Tai Tham","Noto Sans Tai Viet","Noto Sans New Tai Lue","Noto Sans Adlam","Noto Sans Bamum","Noto Sans Bassa Vah","Noto Sans Bhaiksuki","Noto Sans Brahmi","Noto Sans Canadian Aboriginal","Noto Sans Chakma","Noto Sans Cherokee","Noto Sans Coptic","Noto Sans Grantha","Noto Sans Hanifi Rohingya","Noto Sans Kayah Li","Noto Sans Kharoshthi","Noto Sans Mandaic","Noto Sans Manichaean","Noto Sans Marchen","Noto Sans Masaram Gondi","Noto Sans Gunjala Gondi","Noto Sans Medefaidrin","Noto Sans Meetei Mayek","Noto Sans Mende Kikakui","Noto Sans Miao","Noto Sans Modi","Noto Sans Mongolian","Noto Sans Mro","Noto Sans Multani","Noto Sans Nag Mundari","Noto Sans Nandinagari","Noto Sans Newa","Noto Sans NKo","Noto Sans Nushu","Noto Sans Ogham","Noto Sans Ol Chiki","Noto Sans Osage","Noto Sans Osmanya","Noto Sans Pahawh Hmong","Noto Sans Pau Cin Hau","Noto Sans Phags Pa","Noto Sans Saurashtra","Noto Sans Sharada","Noto Sans Shavian","Noto Sans Sora Sompeng","Noto Sans Soyombo","Noto Sans Syloti Nagri","Noto Sans Syriac","Noto Sans Takri","Noto Sans Thaana","Noto Sans Tifinagh","Noto Sans Tirhuta","Noto Sans Vai","Noto Sans Vithkuqi","Noto Sans Wancho","Noto Sans Warang Citi","Noto Sans Yi","Noto Sans Zanabazar Square","Noto Sans Anatolian Hieroglyphs","Noto Sans Avestan","Noto Sans Carian","Noto Sans Chorasmian","Noto Sans Cuneiform","Noto Sans Cypriot","Noto Sans Cypro Minoan","Noto Sans Deseret","Noto Sans Duployan","Noto Sans Egyptian Hieroglyphs","Noto Sans Elbasan","Noto Sans Elymaic","Noto Sans Glagolitic","Noto Sans Gothic","Noto Sans Hatran","Noto Sans Imperial Aramaic","Noto Sans Inscriptional Pahlavi","Noto Sans Inscriptional Parthian","Noto Sans Kaithi","Noto Sans Linear A","Noto Sans Linear B","Noto Sans Lycian","Noto Sans Lydian","Noto Sans Mahajani","Noto Sans Meroitic","Noto Sans Nabataean","Noto Sans Old Hungarian","Noto Sans Old Italic","Noto Sans Old North Arabian","Noto Sans Old Permic","Noto Sans Old Persian","Noto Sans Old Sogdian","Noto Sans Old South Arabian","Noto Sans Old Turkic","Noto Sans Old Uyghur","Noto Sans Palmyrene","Noto Sans Phoenician","Noto Sans Psalter Pahlavi","Noto Sans Runic","Noto Sans Samaritan","Noto Sans Ugaritic","Noto Sans Indic Siyaq Numbers","Noto Sans Mayan Numerals","Noto Sans SignWriting","Noto Serif Tangut","Noto Serif Hentaigana","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Math","Noto Music","Noto Color Emoji","Noto Sans Display","Noto Serif",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+        /* Emoji stack: Noto Color Emoji FIRST, then the full glyph stack.
+           In the glyph stack above, Noto Color Emoji sits behind the
+           monochrome symbol fonts and behind lazy subset loading, so on
+           iOS some emoji fell back to Apple Color Emoji (mixed styles).
+           Wherever a character is an emoji, this stack makes the Noto
+           colour glyph win whenever the font has one. */
+        --font-emoji:"Noto Color Emoji",var(--font-glyph);
       }
       :root[data-theme="dark"]{
         --bg:#121615; --surface:#1b201f; --surface2:#232a28; --ink:#eef3f1; --ink2:#a7b3b0;
@@ -126,6 +133,7 @@
       .cell .g{ font-size:var(--glyph-font,27px); line-height:1.25; min-height:calc(var(--glyph-font,27px) * 1.3); display:flex; align-items:center;
         font-family:var(--font-glyph); font-weight:var(--glyph-weight,400); }
       .cell .c{ font-size:10px; color:var(--ink2); }
+      .cell.emoji .g{ font-family:var(--font-emoji); }
       .cell.special .g{ font-size:15px; color:var(--warn); font-weight:700; }
       .cell.faved{ border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
       .empty-note{ color:var(--ink2); padding:26px 10px; text-align:center; }
@@ -160,6 +168,7 @@
         background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:64px; line-height:1;
         font-family:var(--font-glyph); font-weight:var(--glyph-weight,400); }
       .big-glyph.special{ font-size:19px; color:var(--warn); font-weight:700; text-align:center; padding:8px; }
+      .big-glyph.emoji-glyph{ font-family:var(--font-emoji); }
       .sheet-title{ min-width:0; flex:1; }
       .sheet-title .code-big{ font-size:24px; font-weight:600; }
       .sheet-title .char-name{ font-size:15px; font-weight:700; margin-top:2px; overflow-wrap:anywhere; }
@@ -211,6 +220,60 @@
       .custom-color input[type="color"]{ width:46px; height:38px; border:1.5px solid var(--line); border-radius:9px; background:var(--bg); padding:3px; cursor:pointer; }
       .set-actions{ display:flex; gap:8px; flex-wrap:wrap; }
 
+      /* ---------- launcher (mode chooser) ---------- */
+      .launcher{ max-width:1180px; margin:0 auto; padding:30px 16px 44px; }
+      .launcher h2{ font-size:27px; font-weight:900; margin:0 0 8px; letter-spacing:.01em; }
+      .launcher-sub{ margin:0 0 20px; color:var(--ink2); font-size:14.5px; max-width:640px; }
+      .mode-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .mode-card{ text-align:left; background:var(--surface); border:1.5px solid var(--line); border-radius:18px;
+        padding:22px 20px 20px; display:flex; flex-direction:column; gap:10px; min-height:0; }
+      .mode-card:hover{ border-color:var(--accent); background:var(--accent-soft); }
+      .mode-card .samples{ font-size:37px; line-height:1.3; font-family:var(--font-glyph); letter-spacing:.04em; }
+      #openEmoji .samples{ font-family:var(--font-emoji); }
+      .mode-card .samples .mono{ font-size:24px; color:var(--ink2); }
+      .mode-title{ font-size:20px; font-weight:900; }
+      .mode-desc{ font-size:13.5px; color:var(--ink2); line-height:1.65; }
+      .mode-go{ margin-top:auto; font-weight:800; color:var(--accent); font-size:15px; }
+      .launcher-note{ margin:16px 2px 0; color:var(--ink2); font-size:12.5px; }
+      @media (max-width:640px){ .mode-grid{ grid-template-columns:1fr; } .launcher h2{ font-size:23px; } }
+
+      /* ---------- mode bar ---------- */
+      .modebar{ background:var(--surface); border-bottom:1px solid var(--line); }
+      .modebar-inner{ max-width:1180px; margin:0 auto; padding:8px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+      .modebar .mb-label{ font-size:12.5px; color:var(--ink2); font-weight:700; margin-right:2px; }
+      .modebar button{ border:1.5px solid var(--line); background:var(--bg); border-radius:999px; padding:7px 15px; font-weight:700; font-size:13.5px; }
+      .modebar button:hover{ border-color:var(--accent); }
+      .modebar button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+
+      /* ---------- emoji / symbol picker ---------- */
+      .pick-wrap{ max-width:1180px; margin:0 auto; padding:18px 16px 30px; }
+      .pick-head h2{ font-size:22px; font-weight:900; margin:0 0 4px; }
+      .pick-head p{ margin:0 0 14px; color:var(--ink2); font-size:13.5px; }
+      .pick-modes{ margin:14px 0 10px; }
+      .chiprow{ display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 6px; }
+      .pchip{ border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:7px 14px; font-weight:700; font-size:13px; }
+      .pchip:hover{ border-color:var(--accent); }
+      .pchip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+      .pick-count{ font-size:12.5px; color:var(--ink2); margin:8px 2px 10px; }
+      .pgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:6px; }
+      .pcell{ border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:9px 2px 7px;
+        display:flex; flex-direction:column; align-items:center; gap:3px; min-height:78px; justify-content:flex-start; }
+      .pcell:hover{ border-color:var(--accent); background:var(--accent-soft); }
+      .pcell.sel{ border-color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent); }
+      .pcell .g{ font-size:31px; line-height:1.25; min-height:40px; display:flex; align-items:center; font-family:var(--font-glyph); }
+      .pgrid.emoji-mode .pcell .g{ font-family:var(--font-emoji); }
+      .pgrid .pcell.ecell .g{ font-family:var(--font-emoji); }
+      .pcell .n{ font-size:10px; color:var(--ink2); line-height:1.3; text-align:center; overflow:hidden;
+        display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:break-all; }
+      .preview{ position:sticky; bottom:12px; margin-top:16px; background:var(--surface); border:1.5px solid var(--accent);
+        border-radius:16px; box-shadow:var(--shadow); padding:12px 14px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; z-index:30; }
+      .pv-glyph{ font-size:46px; line-height:1.15; font-family:var(--font-glyph); flex:none; min-width:60px; text-align:center; }
+      .pv-glyph.emoji-mode{ font-family:var(--font-emoji); }
+      .pv-info{ flex:1 1 180px; min-width:0; }
+      .pv-name{ font-weight:800; font-size:16px; overflow-wrap:anywhere; }
+      .pv-sub{ color:var(--ink2); font-size:12.5px; overflow-wrap:anywhere; }
+      .pv-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+
       footer{ max-width:1180px; margin:0 auto; padding:6px 16px 34px; color:var(--ink2); font-size:12.5px; }
 
       @media (max-width:820px){
@@ -225,6 +288,40 @@
     </style>
   </head>
   <body>
+    <!-- ======== launcher: choose a mode first ======== -->
+    <section id="launcher" aria-label="モード選択">
+      <div class="launcher">
+        <h2>どっちを開きますか？</h2>
+        <p class="launcher-sub">絵文字や記号を日本語で探してすぐコピーするモードと、Unicodeのコードや名称を詳しく調べるモードがあります。</p>
+        <div class="mode-grid">
+          <button class="mode-card" id="openEmoji" type="button">
+            <span class="samples" aria-hidden="true">😀 🐱 🍣 ❤️ ⭐ 🚗</span>
+            <span class="mode-title">絵文字・記号を探す</span>
+            <span class="mode-desc">「ねこ」「ハート」「矢印」「笑顔」のような日本語の言葉で検索して、タップでコピーできます。顔・動物・食べ物・乗り物などの絵文字と、矢印・数学記号・図形・囲み文字などの記号が探せます。</span>
+            <span class="mode-go">絵文字・記号を開く →</span>
+          </button>
+          <button class="mode-card" id="openUnicode" type="button">
+            <span class="samples" aria-hidden="true">あ A ア <span class="mono">U+1F600</span></span>
+            <span class="mode-title">Unicodeを調べる</span>
+            <span class="mode-desc">全353ブロック・全文字のコードポイント、名称、UTF-8／UTF-16などの表記を調べられます。文字⇔コード変換、お気に入り、履歴、設定もあります。</span>
+            <span class="mode-go">Unicodeを開く →</span>
+          </button>
+        </div>
+        <p class="launcher-note">選んだあとも、画面上のバーからいつでも切り替えられます。お気に入りは両方のモードで共通です。</p>
+      </div>
+    </section>
+
+    <!-- ======== mode bar (visible while an app is open) ======== -->
+    <div class="modebar" id="modebar" hidden>
+      <div class="modebar-inner">
+        <span class="mb-label">モード</span>
+        <button type="button" data-goto="home">ホーム</button>
+        <button type="button" data-goto="emoji" aria-pressed="false">絵文字・記号</button>
+        <button type="button" data-goto="unicode" aria-pressed="false">Unicode</button>
+      </div>
+    </div>
+
+    <div id="unicodeApp" hidden>
     <div class="topbar">
       <div class="topbar-inner">
         <div class="app-lead">
@@ -475,8 +572,47 @@
 
     <footer>
       Unicodeブロック構成は Unicode 18.0 の公式ブロック一覧（Blocks.txt）に基づきます。文字名（英語）は Unicode 18.0 の公式データ（UnicodeData.txt）に基づき、割り当て済みの全文字分を収録しています（ハングル・漢字・西夏文字など一部は規則生成）。名称が表示されないコードポイントは、未割り当ての予約領域など、公式に名称が定められていないものです。文字名データ © Unicode, Inc.グリフ表示には Google Fonts で配信される Noto フォント群を使用しています（フォントの読み込みには通信が必要です）。
-      © 小池
     </footer>
+
+    </div><!-- /unicodeApp -->
+
+    <!-- ======== emoji / symbol picker ======== -->
+    <div id="emojiApp" hidden>
+      <div class="pick-wrap">
+        <div class="pick-head">
+          <h2>絵文字・記号を探す</h2>
+          <p>日本語の言葉で検索できます。タップすると、そのままコピーされます。</p>
+        </div>
+        <form class="search-row" id="pickForm" role="search">
+          <label class="search-box">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input id="pickInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="例：ねこ / ハート / 矢印 / 笑顔 / 車 / 星" aria-label="絵文字・記号を日本語で検索" />
+          </label>
+          <button class="btn btn-primary" type="submit">検索</button>
+        </form>
+        <div class="seg pick-modes" id="pickModes" role="group" aria-label="絵文字と記号の切り替え">
+          <button type="button" data-mode="emoji" aria-pressed="true">絵文字</button>
+          <button type="button" data-mode="symbol" aria-pressed="false">記号</button>
+        </div>
+        <div class="chiprow" id="pickCats" aria-label="カテゴリ"></div>
+        <p class="pick-count" id="pickCount"></p>
+        <div class="pgrid" id="pickGrid" aria-live="polite"></div>
+        <p class="empty-note" id="pickEmpty" hidden>見つかりませんでした。別の言葉で試してください（例：動物の名前、色、形、食べ物の名前）。</p>
+        <div class="preview" id="pickPreview" hidden>
+          <div class="pv-glyph" id="pvGlyph"></div>
+          <div class="pv-info">
+            <div class="pv-name" id="pvName"></div>
+            <div class="pv-sub mono" id="pvSub"></div>
+          </div>
+          <div class="pv-actions">
+            <button class="btn btn-primary" id="pvCopy" type="button">コピーする</button>
+            <button class="btn" id="pvFav" type="button">☆ お気に入り</button>
+            <button class="btn" id="pvDetail" type="button">Unicode詳細</button>
+          </div>
+        </div>
+        <p class="sheet-note">絵文字はGoogle Fontsの「Notoカラー絵文字」で表示しています。端末標準の絵文字（iPhoneの絵文字など）とは見た目が異なります。コピーして他のアプリに貼り付けると、貼り付け先の端末の絵文字で表示されます。肌の色や性別などのバリエーションは、端末の絵文字キーボードで選んでください。選んだ文字は「Unicode詳細」からコードポイントや各種表記も確認できます。</p>
+      </div>
+    </div>
 
     <!-- detail sheet -->
     <div class="overlay" id="overlay" hidden>
@@ -837,7 +973,42 @@ function displayGlyph(cp){
   if (cp >= 0x80 && cp <= 0x9F) return uplus(cp);
   if (cp >= 0xD800 && cp <= 0xDFFF) return "サロゲート";
   if (cp === 0x20) return "␣";
-  return String.fromCodePoint(cp);
+  return emojiDisplay(cp);
+}
+/* Characters that Noto Color Emoji draws as colour glyphs. For these the
+   emoji font stack (Noto Color Emoji first) is used, so they do not fall
+   back to the platform emoji (Apple Color Emoji on iOS) or to a monochrome
+   glyph from a symbol font that sits earlier in the glyph stack. Ranges
+   follow the codepoints the Noto Color Emoji webfont actually covers;
+   anything it lacks simply falls through to the normal glyph stack. */
+function isEmojiCp(cp){
+  return (cp >= 0x1F000 && cp <= 0x1FAFF)
+    || (cp >= 0x2600 && cp <= 0x27BF)
+    || cp === 0x203C || cp === 0x2049 || cp === 0x2122 || cp === 0x2139
+    || (cp >= 0x2194 && cp <= 0x2199) || cp === 0x21A9 || cp === 0x21AA
+    || cp === 0x2934 || cp === 0x2935 || cp === 0x2B50 || cp === 0x2B55
+    || cp === 0x3030 || cp === 0x303D || cp === 0x3297 || cp === 0x3299;
+}
+/* BMP codepoints the Noto Color Emoji webfont actually draws in colour
+   (taken from the unicode-range subsets of its Google Fonts CSS).
+   Almost all of them are TEXT-presentation by default: painted bare,
+   iOS Safari skips the colour webfont for them and falls back to Apple
+   Color Emoji — which is why ❤ U+2764 stayed in the iOS design while
+   😀 etc. (emoji-presentation by default) switched to Noto. Rendering
+   them as cp + U+FE0F (emoji presentation sequence) with the emoji
+   font stack makes WebKit pick Noto Color Emoji for them too. */
+var NCE_BMP_RANGES = [[0xA9,0xA9],[0xAE,0xAE],[0x203C,0x203C],[0x2049,0x2049],[0x2122,0x2122],[0x2139,0x2139],[0x2194,0x2199],[0x21A9,0x21AA],[0x231A,0x231B],[0x2328,0x2328],[0x23CF,0x23CF],[0x23E9,0x23F3],[0x23F8,0x23FA],[0x24C2,0x24C2],[0x25AA,0x25AB],[0x25B6,0x25B6],[0x25C0,0x25C0],[0x25FB,0x25FE],[0x2600,0x2604],[0x260E,0x260E],[0x2611,0x2611],[0x2614,0x2615],[0x2618,0x2618],[0x261D,0x261D],[0x2620,0x2620],[0x2622,0x2623],[0x2626,0x2626],[0x262A,0x262A],[0x262E,0x262F],[0x2638,0x263A],[0x2640,0x2640],[0x2642,0x2642],[0x2648,0x2653],[0x265F,0x2660],[0x2663,0x2663],[0x2665,0x2666],[0x2668,0x2668],[0x267B,0x267B],[0x267E,0x267F],[0x2692,0x2697],[0x2699,0x2699],[0x269B,0x269C],[0x26A0,0x26A1],[0x26A7,0x26A7],[0x26AA,0x26AB],[0x26B0,0x26B1],[0x26BD,0x26BE],[0x26C4,0x26C5],[0x26C8,0x26C8],[0x26CE,0x26CF],[0x26D1,0x26D1],[0x26D3,0x26D4],[0x26E9,0x26EA],[0x26F0,0x26F5],[0x26F7,0x26FA],[0x26FD,0x26FD],[0x2702,0x2702],[0x2705,0x2705],[0x2708,0x270D],[0x270F,0x270F],[0x2712,0x2712],[0x2714,0x2714],[0x2716,0x2716],[0x271D,0x271D],[0x2721,0x2721],[0x2728,0x2728],[0x2733,0x2734],[0x2744,0x2744],[0x2747,0x2747],[0x274C,0x274C],[0x274E,0x274E],[0x2753,0x2755],[0x2757,0x2757],[0x2763,0x2764],[0x2795,0x2797],[0x27A1,0x27A1],[0x27B0,0x27B0],[0x27BF,0x27BF],[0x2934,0x2935],[0x2B05,0x2B07],[0x2B1B,0x2B1C],[0x2B50,0x2B50],[0x2B55,0x2B55],[0x3030,0x3030],[0x303D,0x303D],[0x3297,0x3297],[0x3299,0x3299]];
+function isNceBmp(cp){
+  for (var i = 0; i < NCE_BMP_RANGES.length; i++)
+    if (cp >= NCE_BMP_RANGES[i][0] && cp <= NCE_BMP_RANGES[i][1]) return true;
+  return false;
+}
+/* Display form of a character: NCE-covered BMP codepoints get U+FE0F
+   appended so the run requests emoji presentation; everything else
+   (including supplementary-plane emoji, which are emoji-presentation
+   by default) is shown as the bare character. */
+function emojiDisplay(cp){
+  return isNceBmp(cp) ? String.fromCodePoint(cp) + "\uFE0F" : String.fromCodePoint(cp);
 }
 
 /* ================= state & helpers ================= */
@@ -913,7 +1084,8 @@ $("blockFilter").addEventListener("input", renderBlockList);
 function cellHTML(cp){
   var sp = isSpecial(cp);
   var fav = state.favorites.has(cp) ? " faved" : "";
-  return '<button type="button" class="cell'+(sp?" special":"")+fav+'" data-cp="'+cp+'" aria-label="'+uplus(cp)+' の詳細">'
+  var em = (!sp && (isEmojiCp(cp) || isNceBmp(cp))) ? " emoji" : "";
+  return '<button type="button" class="cell'+(sp?" special":"")+fav+em+'" data-cp="'+cp+'" aria-label="'+uplus(cp)+' の詳細">'
     + '<span class="g">'+escapeHTML(displayGlyph(cp))+'</span>'
     + '<span class="c mono">'+codeLabel(cp)+(state.favorites.has(cp)?" ★":"")+'</span></button>';
 }
@@ -996,6 +1168,7 @@ function openDetail(cp){
   var sp = isSpecial(cp);
   $("dGlyph").textContent = displayGlyph(cp);
   $("dGlyph").classList.toggle("special", sp);
+  $("dGlyph").classList.toggle("emoji-glyph", !sp && (isEmojiCp(cp) || isNceBmp(cp)));
   $("dCode").textContent = uplus(cp);
   $("dName").textContent = name || "（名称なし）";
   $("dBlockLine").textContent = blk ? ("ブロック：" + blk[3] + "（" + blk[2] + "）") : "ブロック外";
@@ -1022,6 +1195,8 @@ function openDetail(cp){
   $("dTable").querySelectorAll(".copy-btn").forEach(function(btn){
     btn.addEventListener("click", function(){ copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label")); });
   });
+  var vg = $("dTable").querySelector(".v-glyph");
+  if (vg) vg.style.fontFamily = (!sp && (isEmojiCp(cp) || isNceBmp(cp))) ? "var(--font-emoji)" : "";
   var note = "";
   if (cp >= 0xD800 && cp <= 0xDFFF) note = "サロゲートは単独では文字として使えず、2つ組み合わせて補助面の文字を表すための領域です。単独ではUTF-8やURLエンコードに変換できないため、その欄は「—」としています。";
   else if (cp >= 0xE000 && cp <= 0xF8FF || cp >= 0xF0000) note = "私用領域の文字は、フォントや環境ごとに独自に割り当てられる領域で、共通の名称はありません。";
@@ -1425,10 +1600,366 @@ document.addEventListener("keydown", function(e){
     else if (e.key === "ArrowRight" && state.detailCp < 0x10FFFF) openDetail(state.detailCp + 1);
     return;
   }
-  if (!typing && e.key === "/"){ e.preventDefault(); $("searchInput").focus(); }
+  if (!typing && e.key === "/"){
+    e.preventDefault();
+    if (!$("emojiApp").hidden) $("pickInput").focus();
+    else if (!$("unicodeApp").hidden) $("searchInput").focus();
+  }
+});
+
+/* ================= emoji / symbol picker: Japanese name data =================
+   Values are "表示名|検索キーワード". English names come from charName(). */
+var JP_FACES = ["笑顔","笑顔（目も笑う）","嬉し泣きの顔","笑顔（口を開けた）","にっこり笑顔","笑顔（冷や汗）","笑顔（目を閉じた）","天使の笑顔","悪魔の笑顔","ウインク","にっこり","おいしそうな顔","ほっとした顔","ハートの目の笑顔","サングラスの笑顔","ニヤリ顔","無表情","真顔","つまらない顔","冷や汗の顔","物思いの顔","困った顔","悔しい顔","キス顔","投げキッス","キス顔（目も笑う）","キス顔（目を閉じた）","舌を出した顔","舌出しウインク","舌出し（目を閉じた）","がっかり顔","心配そうな顔","怒った顔","真っ赤に怒った顔","泣き顔","我慢顔","鼻息の荒い顔","残念そうな顔","口を開けたしかめ面","苦悶の顔","怖がる顔","疲れた顔","眠い顔","へとへとの顔","歯を食いしばった顔","号泣","口を開けた顔","驚いて無言の顔","冷や汗で口を開けた顔","絶叫","びっくり顔","赤面","寝顔","目を回した顔","無口な顔","マスク姿","口を開けた猫の笑顔","嬉し泣きの猫","にっこり猫","ハート目の猫","ニヤリ猫","キスする猫","不機嫌な猫","泣く猫","疲れた猫","少ししかめ面","微笑み","逆さまの顔","目をぐるぐる回す顔"];
+var JP_DICT = {
+0x1F923:"大笑い|わらい 爆笑",0x1F642:"微笑み",0x1F643:"逆さまの顔",0x1F970:"大好きな顔|ハート",0x1F929:"スターの目の顔|星",0x1F973:"パーティー顔",0x1F97A:"お願い顔|うるうる",0x1F634:"寝顔",0x1F92F:"頭が爆発|びっくり",0x1F92C:"口汚い顔|悪口",0x1F976:"凍えた顔|寒い",0x1F975:"暑い顔|熱い",0x1F974:"ふらふら顔|酔った",0x1F635:"目を回した顔",0x1F922:"吐きそうな顔",0x1F927:"くしゃみ顔",0x1F912:"包帯の顔|けが",0x1F915:"頭に包帯|けが",0x1F911:"お金の顔|ドル",0x1F913:"オタク顔|眼鏡",0x1F978:"変装した顔|眼鏡 ひげ",0x1F9D0:"モノクルの顔",0x1F920:"カウボーイ|帽子",0x1F921:"ピエロ",0x1F925:"嘘つき顔|ピノキオ 鼻",0x1F924:"よだれ顔",0x1F917:"ハグ顔",0x1F92D:"口に手|おっと",0x1F92B:"しーっ|静かに",0x1F914:"考える顔",0x1F928:"眉を上げた顔|疑い",0x1F610:"無表情",0x1F636:"無口な顔",0x1F644:"目をぐるぐる",0x1F62E:"口を開けた顔",0x1F9130:"",
+0x1F44B:"手を振る|て 手 バイバイ",0x1F91A:"手の甲|て",0x1F596:"バルカン式挨拶|て",0x1F595:"手の甲（中指）|て",0x1F590:"広げた手|て",0x270B:"挙手|て",0x1F44C:"OKサイン|て オーケー",0x1F90C:"つまんだ指|て",0x1F90F:"つまむ手|て 少し",0x270C:"ピース|て チョキ",0x1F91E:"幸運を祈る|て 指を組む",0x1F91F:"愛してるの手|て ラブ",0x1F918:"ロックの手|て メタル",0x1F919:"電話しての手|て",0x1F44A:"こぶし|て グー パンチ",0x270A:"こぶし（グー）|て",0x270A0:"",0x1F44D:"いいね|て 親指 グッド",0x1F44E:"よくないね|て 親指 バッド",0x1F44F:"拍手|て はくしゅ",0x1F450:"万歳|て バンザイ",0x1F932:"手のひらを上へ|て",0x1FAF0:"",0x1F9BE:"機械の腕|うで",0x1F9BF:"機械の脚|あし",0x1F9B5:"脚|あし",0x1F9B6:"足|あし",0x1F9B4:"骨|ほね",0x1F9B7:"歯|は",0x1F9E0:"脳|のう",0x1F440:"両目|め 目",0x1F441:"目|め",0x1F442:"耳|みみ",0x1F443:"鼻|はな",0x1F444:"口|くち",0x1F445:"舌|した ベロ",0x1F48B:"キスマーク|くちびる",0x1F463:"足跡|あしあと",0x1F4AA:"力こぶ|うで 筋肉",0x1F91C:"",0x1F91B:"",
+0x1F466:"男の子|こども",0x1F467:"女の子|こども",0x1F468:"男の人|おとこ",0x1F469:"女の人|おんな",0x1F476:"赤ちゃん|あかちゃん ベビー",0x1F475:"おばあさん",0x1F474:"おじいさん",0x1F471:"金髪の人",0x1F9D1:"大人|ひと 人",0x1F9D2:"子ども|こども",0x1F9D3:"お年寄り",0x1F9D4:"ひげの人",0x1F480:"どくろ|ガイコツ",0x2620:"どくろと骨|ガイコツ 危険",0x1F47B:"おばけ|ゴースト ハロウィン",0x1F47D:"宇宙人|エイリアン",0x1F916:"ロボット",0x1F4A9:"うんち",0x1F479:"鬼|おに",0x1F47A:"天狗|てんぐ",0x1F921:"ピエロ",0x1F383:"かぼちゃ|ハロウィン パンプキン",0x1F384:"クリスマスツリー",0x1F385:"サンタクロース|クリスマス",
+0x1F436:"犬の顔|いぬ イヌ わんちゃん",0x1F415:"犬|いぬ イヌ",0x1F429:"プードル|いぬ",0x1F431:"猫の顔|ねこ ネコ にゃんこ",0x1F408:"猫|ねこ ネコ",0x1F42D:"ねずみの顔|マウス",0x1F401:"ねずみ|マウス",0x1F439:"ハムスター",0x1F430:"うさぎの顔|ウサギ",0x1F407:"うさぎ|ウサギ",0x1F98A:"きつねの顔|キツネ",0x1F43B:"熊|くま クマ",0x1F43C:"パンダ",0x1F9A5:"ナマケモノ",0x1F9A6:"カワウソ",0x1F9A8:"スカンク",0x1F998:"カンガルー",0x1F428:"コアラ",0x1F42F:"虎の顔|とら トラ",0x1F405:"虎|とら トラ",0x1F981:"ライオン",0x1F42E:"牛の顔|うし ウシ",0x1F404:"牛|うし",0x1F437:"豚の顔|ぶた ブタ",0x1F416:"豚|ぶた ブタ",0x1F43D:"豚の鼻|ぶた",0x1F438:"カエル|かえる",0x1F435:"猿の顔|さる サル",0x1F412:"猿|さる サル",0x1F648:"見ざる|さる 猿",0x1F649:"聞かざる|さる 猿",0x1F64A:"言わざる|さる 猿",0x1F414:"鶏|にわとり",0x1F413:"雄鶏|にわとり",0x1F427:"ペンギン",0x1F426:"鳥|とり",0x1F424:"ひよこ",0x1F423:"孵化するひよこ",0x1F425:"前を向いたひよこ",0x1F986:"アヒル|あひる",0x1F9A2:"白鳥|はくちょう",0x1F989:"フクロウ|ふくろう",0x1F987:"コウモリ|こうもり",0x1F43A:"狼|おおかみ",0x1F417:"イノシシ|いのしし",0x1F434:"馬の顔|うま ウマ",0x1F40E:"馬|うま",0x1F984:"ユニコーン",0x1F41D:"ミツバチ|はち 蜂",0x1F41B:"虫|むし",0x1F98B:"蝶|ちょう バタフライ",0x1F40C:"カタツムリ|かたつむり",0x1F41E:"てんとう虫",0x1F41C:"アリ|あり",0x1F99F:"蚊|か",0x1F997:"コオロギ",0x1F577:"クモ|くも",0x1F982:"サソリ|さそり",0x1F422:"亀|かめ",0x1F40D:"蛇|へび",0x1F98E:"トカゲ|とかげ",0x1F996:"ティラノサウルス|恐竜",0x1F995:"竜脚類|恐竜",0x1F409:"龍|ドラゴン 竜",0x1F432:"龍の顔|ドラゴン",0x1F433:"潮を吹くクジラ|くじら",0x1F40B:"クジラ|くじら",0x1F42C:"イルカ|いるか",0x1F41F:"魚|さかな",0x1F420:"熱帯魚|さかな",0x1F421:"フグ|ふぐ",0x1F988:"サメ|さめ",0x1F419:"タコ|たこ",0x1F41A:"貝|かい シェル",0x1F990:"エビ|えび 海老",0x1F99E:"ロブスター|えび",0x1F980:"カニ|かに",0x1F991:"イカ|いか",0x1F9AA:"カキ|かき 牡蠣",0x1F40A:"ワニ|わに",0x1F406:"ヒョウ|ひょう",0x1F4070:"",0x1F418:"象|ぞう",0x1F99B:"カバ|かば",0x1F98F:"サイ|さい",0x1F42A:"ラクダ|らくだ",0x1F992:"キリン|きりん",0x1F993:"シマウマ|しまうま",0x1F98C:"鹿|しか",0x1F403:"水牛|うし",0x1F40F:"羊（雄）|ひつじ",0x1F411:"羊|ひつじ",0x1F410:"ヤギ|やぎ",0x1F40F0:"",0x1F4150:"",0x1F9810:"",0x1F99C:"オウム|おうむ",0x1F9A9:"フラミンゴ",0x1F9AF:"",0x1FAB0:"ハエ|はえ",0x1FAB1:"ミミズ",0x1FAB2:"カブトムシ|甲虫",0x1FAB3:"ゴキブリ",0x1F9A0:"微生物|ウイルス 細菌",0x1F9EC:"DNA|遺伝子",
+0x1F347:"ぶどう|ブドウ 葡萄",0x1F348:"メロン",0x1F349:"すいか|スイカ 西瓜",0x1F34A:"みかん|ミカン オレンジ",0x1F34B:"レモン",0x1F34C:"バナナ",0x1F34D:"パイナップル",0x1F96D:"マンゴー",0x1F34E:"りんご|リンゴ 林檎",0x1F34F:"青りんご|リンゴ",0x1F350:"梨|なし",0x1F351:"桃|もも",0x1F352:"さくらんぼ|サクランボ チェリー",0x1F353:"いちご|イチゴ 苺",0x1F95D:"キウイ",0x1F345:"トマト",0x1F965:"ココナッツ",0x1F951:"アボカド",0x1F346:"なす|ナス",0x1F954:"じゃがいも|ジャガイモ ポテト",0x1F955:"にんじん|ニンジン 人参",0x1F33D:"とうもろこし|トウモロコシ コーン",0x1F336:"唐辛子|とうがらし チリ",0x1F952:"きゅうり|キュウリ",0x1F96C:"葉物野菜|レタス",0x1F966:"ブロッコリー",0x1F9C4:"にんにく|ニンニク",0x1F9C5:"玉ねぎ|たまねぎ",0x1F344:"きのこ|キノコ マッシュルーム",0x1F95C:"ピーナッツ|落花生",0x1F330:"栗|くり",0x1F35E:"パン",0x1F950:"クロワッサン|パン",0x1F956:"バゲット|パン フランスパン",0x1F968:"プレッツェル",0x1F96F:"ベーグル|パン",0x1F95E:"パンケーキ|ホットケーキ",0x1F9C7:"ワッフル",0x1F9C0:"チーズ",0x1F356:"骨付き肉|にく",0x1F357:"鶏肉|にく チキン",0x1F969:"ステーキ|にく 肉",0x1F953:"ベーコン",0x1F354:"ハンバーガー|バーガー",0x1F35F:"フライドポテト|ポテト",0x1F355:"ピザ",0x1F32D:"ホットドッグ",0x1F96A:"サンドイッチ",0x1F32E:"タコス",0x1F32F:"ブリトー",0x1F957:"サラダ",0x1F35D:"スパゲッティ|パスタ",0x1F35C:"ラーメン|らーめん 中華そば",0x1F372:"鍋料理|なべ",0x1F35B:"カレーライス|カレー",0x1F363:"寿司|すし スシ",0x1F364:"エビの天ぷら|えび",0x1F365:"なると|魚の練り物",0x1F96E:"月餅|げっぺい",0x1F362:"おでん",0x1F361:"だんご|団子",0x1F360:"焼き芋|やきいも さつまいも",0x1F358:"せんべい|煎餅",0x1F359:"おにぎり|おむすび",0x1F35A:"ごはん|ご飯 ライス",0x1F371:"弁当|べんとう",0x1F382:"バースデーケーキ|誕生日 ケーキ",0x1F370:"ショートケーキ|ケーキ",0x1F967:"パイ",0x1F36E:"カスタード|プリン",0x1F36F:"はちみつ|ハチミツ 蜂蜜",0x1F37C:"哺乳瓶|ミルク 赤ちゃん",0x1F95B:"牛乳|ぎゅうにゅう ミルク",0x2615:"温かい飲み物|コーヒー お茶",0x1F375:"お茶|日本茶",0x1F376:"日本酒|さけ 酒",0x1F377:"ワイングラス|ワイン",0x1F378:"カクテルグラス|カクテル",0x1F379:"トロピカルドリンク|ジュース",0x1F37A:"ビール|ビールジョッキ",0x1F37B:"ビールで乾杯|乾杯",0x1F942:"グラスで乾杯|乾杯",0x1F943:"タンブラー|ウイスキー",0x1F964:"カップとストロー|ジュース",0x1F9C3:"ジュースボックス|ジュース",0x1F9CB:"バブルティー|タピオカ",0x1F36A:"クッキー",0x1F36B:"チョコレート|チョコ",0x1F36C:"キャンディ|あめ 飴",0x1F36D:"ペロペロキャンディ|あめ",0x1F366:"ソフトクリーム|アイス",0x1F367:"かき氷",0x1F368:"アイスクリーム|アイス",0x1F369:"ドーナツ",0x1F36D0:"",0x1F9C2:"塩|しお",0x1F9C8:"バター",0x1F37F:"ポップコーン",0x1F9AB:"",
+0x2600:"太陽|たいよう 晴れ",0x1F31E:"太陽の顔|たいよう",0x1F319:"月|つき 三日月",0x2B50:"星|ほし スター",0x1F31F:"輝く星|ほし キラキラ",0x2601:"雲|くも 曇り",0x26C5:"晴れ時々曇り|天気",0x1F324:"晴れ|天気 太陽",0x1F327:"雨雲|あめ 天気",0x1F329:"雷雲|かみなり",0x1F328:"雪雲|ゆき",0x2744:"雪の結晶|ゆき 冬",0x26C4:"雪だるま|ゆき 冬",0x2603:"雪だるま|ゆき",0x26A1:"雷|かみなり 稲妻",0x1F525:"炎|ほのお 火 ファイヤー",0x1F4A7:"水滴|みず",0x1F4A6:"水しぶき|みず",0x1F30A:"波|なみ 海",0x1F308:"虹|にじ レインボー",0x2602:"傘|かさ 雨",0x2614:"雨傘|かさ 雨",0x1F30B:"火山|かざん",0x1F5FB:"富士山|ふじさん 山",0x1F3D4:"雪山|やま",0x1F30D:"地球（ヨーロッパ・アフリカ）|ちきゅう",0x1F30E:"地球（アメリカ）|ちきゅう",0x1F30F:"地球（アジア・オーストラリア）|ちきゅう",0x1F338:"桜|さくら サクラ 花",0x1F33C:"花|はな",0x1F339:"バラ|ばら 花",0x1F33A:"ハイビスカス|花",0x1F33B:"ひまわり|ヒマワリ 花",0x1F337:"チューリップ|花",0x1F331:"芽|め 植物",0x1F332:"常緑樹|き 木",0x1F333:"落葉樹|き 木",0x1F334:"ヤシの木|き",0x1F335:"サボテン",0x1F33E:"稲穂|いね 米",0x1F33F:"ハーブ|草",0x1F340:"四つ葉のクローバー|幸運",0x1F341:"かえでの葉|カエデ 紅葉",0x1F342:"落ち葉|秋",0x1F343:"風に舞う葉|葉",
+0x1F697:"車|くるま 自動車",0x1F699:"近づく車|くるま",0x1F695:"タクシー|くるま",0x1F68C:"バス",0x1F690:"ミニバス|バス",0x1F691:"救急車|きゅうきゅうしゃ",0x1F692:"消防車|しょうぼうしゃ",0x1F693:"パトカー|警察車両 警察",0x1F694:"近づくパトカー|警察",0x1F68F:"",0x1F69A:"トラック|配送",0x1F69B:"トレーラー|トラック",0x1F69C:"トラクター",0x1F3CE:"レーシングカー|車 レース",0x1F3CD:"オートバイ|バイク",0x1F6B2:"自転車|じてんしゃ",0x1F6F4:"キックボード|スクーター",0x1F6F5:"電動スクーター|バイク",0x2708:"飛行機|ひこうき",0x1F6E9:"小型飛行機|ひこうき",0x1F681:"ヘリコプター",0x1F680:"ロケット|宇宙",0x1F6F0:"人工衛星|衛星",0x1F6F8:"空飛ぶ円盤|UFO",0x1F682:"蒸気機関車|電車 列車",0x1F683:"鉄道車両|電車",0x1F684:"高速鉄道|新幹線 電車",0x1F685:"新幹線|電車",0x1F686:"電車|列車",0x1F687:"地下鉄|電車 メトロ",0x1F688:"路面電車|電車 トラム",0x1F689:"駅|えき 電車",0x1F68A:"路面電車の停留所",0x1F6A2:"船|ふね",0x26F5:"ヨット|船 セーリング",0x1F6A4:"高速ボート|船",0x1F6F6:"カヌー|船",0x2693:"錨|いかり 船",0x26FD:"ガソリンスタンド|燃料",0x1F3E0:"家|いえ ハウス",0x1F3E1:"庭付きの家|いえ",0x1F3E2:"オフィスビル|ビル 建物",0x1F3E3:"郵便局|ゆうびん",0x1F3E4:"郵便局（ヨーロッパ）",0x1F3E5:"病院|びょういん",0x1F3E6:"銀行|ぎんこう",0x1F3E7:"ATM|現金",0x1F3E8:"ホテル",0x1F3E9:"ラブホテル",0x1F3EA:"コンビニ|店",0x1F3EB:"学校|がっこう",0x1F3EC:"デパート|店",0x1F3ED:"工場|こうじょう",0x1F3EF:"日本の城|しろ",0x1F3F0:"西洋の城|しろ",0x1F492:"結婚式の教会|チャペル",0x1F5FC:"東京タワー|タワー",0x1F5FD:"自由の女神|ニューヨーク",0x26F2:"噴水|ふんすい",0x26FA:"テント|キャンプ",0x1F3D6:"傘と海|ビーチ",0x1F3DD:"無人島|島",0x1F3DE:"国立公園|公園",0x1F3DF:"スタジアム",0x1F3DB:"古典様式の建物|博物館",0x1F3D7:"建設中|工事",0x1F3D8:"住宅地|家",0x1F3DA:"廃屋|家",0x1F3F3:"白旗|はた",0x1F3F4:"黒旗|はた",0x1F6A9:"三角旗|はた",
+0x26BD:"サッカーボール|サッカー スポーツ",0x1F3C0:"バスケットボール|バスケ スポーツ",0x1F3C8:"アメリカンフットボール|アメフト",0x26BE:"野球ボール|やきゅう ベースボール",0x1F3BE:"テニスボール|テニス",0x1F3D0:"バレーボール|バレー",0x1F3C9:"ラグビーボール|ラグビー",0x1F3B1:"ビリヤード|玉",0x1F3D3:"卓球|たっきゅう ピンポン",0x1F3F8:"バドミントン",0x1F94F:"フライングディスク|フリスビー",0x1F3C6:"トロフィー|優勝",0x1F3C5:"スポーツメダル|メダル",0x1F947:"金メダル|1位",0x1F948:"銀メダル|2位",0x1F949:"銅メダル|3位",0x1F3AE:"ゲームコントローラ|ゲーム",0x1F579:"ジョイスティック|ゲーム",0x1F3B2:"サイコロ|ダイス ゲーム",0x1F9E9:"ジグソーパズル|パズル",0x1F3AF:"ダーツ|的",0x1F3B3:"ボウリング",0x1F3A3:"釣り|つり フィッシング",0x1F3BF:"スキー",0x1F3C2:"スノーボーダー|スノボ",0x1F3C4:"サーファー|サーフィン",0x1F6A3:"ボートを漕ぐ人|ボート",0x1F3CA:"泳ぐ人|水泳",0x1F6B4:"自転車に乗る人|サイクリング",0x1F3CB:"ウェイトリフティング|筋トレ",0x1F3BC:"楽譜|音楽 スコア",0x1F3A4:"マイク|音楽 歌",0x1F3A7:"ヘッドホン|音楽",0x1F3B8:"ギター|音楽",0x1F3B9:"鍵盤|ピアノ 音楽",0x1F941:"ドラム|音楽",0x1F3BA:"トランペット|音楽",0x1F3BB:"バイオリン|音楽",0x1F3AC:"カチンコ|映画",0x1F3AD:"演劇マスク|演劇",0x1F3A8:"アートパレット|絵 美術",0x1F3AA:"サーカステント|サーカス",0x1F3AB:"チケット|券",0x1F3A1:"メリーゴーラウンド|遊園地",0x1F3A2:"ジェットコースター|遊園地",0x1F3A0:"メリーゴーラウンドの馬|遊園地",0x1F38B:"",0x1F3FA:"アンフォラ|壺",
+0x1F4F1:"スマートフォン|スマホ 携帯電話",0x1F4F2:"スマートフォンと矢印|スマホ",0x1F4BB:"ノートパソコン|PC コンピューター",0x2328:"キーボード",0x1F5A5:"デスクトップPC|パソコン",0x1F5A8:"プリンター",0x1F4F7:"カメラ|写真",0x1F4F8:"フラッシュ付きカメラ|写真",0x1F4F9:"ビデオカメラ",0x1F4FA:"テレビ|TV",0x1F4FB:"ラジオ",0x23F0:"目覚まし時計|時計 アラーム",0x1F570:"置き時計|時計",0x231A:"腕時計|時計",0x231B:"砂時計",0x1F4A1:"電球|でんきゅう アイデア",0x1F526:"懐中電灯|ライト",0x1F56F:"ろうそく|キャンドル",0x1F4D6:"開いた本|ほん 読書",0x1F4DA:"本の山|ほん",0x1F4D3:"ノート|帳面",0x1F4C4:"文書|書類",0x1F4F0:"新聞|しんぶん",0x270F:"鉛筆|えんぴつ",0x1F58A:"ボールペン|ペン",0x2712:"万年筆のペン先|ペン",0x1F58B:"万年筆|ペン",0x1F58C:"絵筆|ブラシ",0x1F58D:"クレヨン",0x1F4DD:"メモ|メモ書き",0x2702:"はさみ|ハサミ",0x1F4CC:"画鋲|ピン",0x1F4CD:"赤い画鋲|ピン 場所",0x1F4CE:"クリップ",0x1F587:"クリップ（連結）",0x1F4CF:"定規|じょうぎ",0x1F4D0:"三角定規",0x1F512:"閉じた錠|ロック 鍵",0x1F513:"開いた錠|ロック",0x1F511:"鍵|かぎ キー",0x1F5DD:"古い鍵|かぎ",0x1F527:"レンチ|工具",0x1F528:"ハンマー|工具",0x1F6E0:"ハンマーとレンチ|工具",0x2699:"歯車|ギア 設定",0x1F9F0:"工具箱|工具",0x1F9F2:"磁石|マグネット",0x1F517:"リンク|チェーン",0x26D3:"鎖|チェーン",0x1F4B0:"お金の袋|かね 金",0x1F4B4:"円の紙幣|お金 日本円",0x1F4B5:"ドルの紙幣|お金",0x1F4B6:"ユーロの紙幣|お金",0x1F4B7:"ポンドの紙幣|お金",0x1F4B8:"翼のあるお金|お金",0x1F4B3:"クレジットカード|カード 支払い",0x1F9FE:"レシート|領収書",0x1F48E:"宝石|ダイヤモンド ジュエル",0x1F48D:"指輪|リング 結婚",0x1F4E6:"荷物|パッケージ 宅配",0x1F4E8:"届いたメール|メール",0x2709:"封筒|メール 手紙",0x1F4E9:"送るメール|メール",0x1F4EB:"閉じたメールボックス|郵便",0x1F4EC:"開いたメールボックス|郵便",0x1F6CF:"ベッド|寝る",0x1F6CB:"ソファとランプ",0x1F6BD:"トイレ|便器",0x1F6BF:"シャワー",0x1F6C1:"バスタブ|風呂",0x1F9FB:"トイレットペーパー|ロール",0x1F9F4:"ローションボトル",0x1F9F7:"安全ピン",0x1F9F9:"ほうき|掃除",0x1F9FA:"洗濯かご",0x1F6D2:"買い物カート|買い物",0x1F381:"プレゼント|贈り物 ギフト",0x1F388:"風船|ふうせん バルーン",0x1F389:"パーティーポッパー|お祝い",0x1F38A:"くす玉|お祝い",0x1F380:"リボン",0x1F38D:"門松|正月 日本",0x1F38E:"ひな人形|ひな祭り 日本",0x1F38F:"こいのぼり|こどもの日 日本",0x1F390:"風鈴|ふうりん 夏 日本",0x1F391:"月見|お月見 日本",0x1F392:"学校のカバン|ランドセル 日本",0x1F393:"卒業帽子|卒業",0x1F9E7:"紅包|お年玉 中国",0x1F9E8:"爆竹|花火",0x1F52E:"水晶玉|占い",0x1F4BF:"CD|ディスク",0x1F4C0:"DVD|ディスク",0x1F50B:"電池|バッテリー",0x1F50C:"コンセント|電気 プラグ",0x1F4A3:"爆弾|ばくだん",0x1F52A:"包丁|ほうちょう ナイフ",0x1F5E1:"短剣|ナイフ",0x2694:"交差した剣|武器",0x1F6E1:"盾|シールド",0x1F6AC:"たばこ|喫煙",0x26B0:"棺|ひつぎ",0x26B1:"骨壺",0x1F5FF:"モアイ|イースター島",0x1F6000:"",0x1F62C0:""
+};
+Object.keys(JP_DICT).forEach(function(k){ if (!JP_DICT[k]) delete JP_DICT[k]; });
+
+/* ================= picker: symbol Japanese names ================= */
+var SYM_JP = {
+0x2605:"黒い星|ほし スター",0x2606:"白い星|ほし スター",0x2B50:"星|ほし スター",0x2728:"きらきら|キラキラ 星",0x2665:"黒いハート|ハート 心",0x2661:"白いハート|ハート 心",0x2764:"赤いハート|ハート 心 ラブ",0x2660:"黒いスペード|トランプ",0x2663:"黒いクラブ|トランプ",0x2666:"黒いダイヤ|トランプ",0x2664:"白いスペード|トランプ",0x2667:"白いクラブ|トランプ",0x2662:"白いダイヤ|トランプ",
+0x2190:"左向き矢印|やじるし ←",0x2191:"上向き矢印|やじるし ↑",0x2192:"右向き矢印|やじるし →",0x2193:"下向き矢印|やじるし ↓",0x2194:"左右矢印|やじるし ↔",0x2195:"上下矢印|やじるし ↕",0x2196:"左上矢印|やじるし",0x2197:"右上矢印|やじるし",0x2198:"右下矢印|やじるし",0x2199:"左下矢印|やじるし",0x21A9:"左フック矢印|やじるし 戻る",0x21AA:"右フック矢印|やじるし 進む",0x21D0:"左向き二重矢印|やじるし",0x21D1:"上向き二重矢印|やじるし",0x21D2:"右向き二重矢印|やじるし ならば",0x21D3:"下向き二重矢印|やじるし",0x21D4:"左右二重矢印|やじるし 同値",0x21E6:"左向き白矢印|やじるし",0x21E7:"上向き白矢印|やじるし",0x21E8:"右向き白矢印|やじるし",0x21E9:"下向き白矢印|やじるし",0x2B05:"黒い左矢印|やじるし",0x2B06:"黒い上矢印|やじるし",0x2B07:"黒い下矢印|やじるし",0x27A1:"黒い右矢印|やじるし",0x279C:"丸い矢印|やじるし",0x27A2:"矢印（右向き）|やじるし",0x27B0:"カールしたループ",0x27BF:"二重カールループ",
+0x00D7:"掛け算記号|かける × 乗算",0x00F7:"割り算記号|わる ÷ 除算",0x00B1:"プラスマイナス|±",0x2212:"マイナス記号|− 引く",0x221E:"無限大|むげん ∞",0x2260:"等しくない|≠ ノットイコール",0x2261:"合同|≡",0x2264:"以下|≦ 小なりイコール",0x2265:"以上|≧ 大なりイコール",0x221A:"平方根|ルート √",0x222B:"積分|インテグラル ∫",0x2211:"総和|シグマ Σ 合計",0x220F:"総乗|パイ Π",0x2205:"空集合|∅",0x2208:"属する|∈ 要素",0x2209:"属さない|∉",0x2229:"共通部分|∩ 積集合",0x222A:"合併|∪ 和集合",0x2227:"論理積|∧ かつ",0x2228:"論理和|∨ または",0x223C:"チルダ演算子|~ 近似",0x2248:"ほぼ等しい|≈ 近似",0x221D:"比例|∝",0x2220:"角|∠ 角度",0x2295:"丸付きプラス|⊕",0x2297:"丸付き掛け算|⊗",0x22A5:"垂直|⊥",0x2225:"平行|∥",0x2030:"パーミル|‰ 千分率",0x2031:"パーミリアド|‱ 万分率",0x0025:"パーセント|％ 率",0xFF05:"全角パーセント|％",
+0x00A5:"円記号|¥ お金 日本円",0xFFE5:"全角円記号|¥ お金",0x20AC:"ユーロ記号|€ お金",0x00A3:"ポンド記号|£ お金",0x00A2:"セント記号|¢ お金",0x0024:"ドル記号|$ お金",0xFF04:"全角ドル記号|$",0x20A9:"ウォン記号|₩ お金 韓国",0x20BD:"ルーブル記号|₽ お金",0x20B9:"ルピー記号|₹ お金 インド",0x20BF:"ビットコイン記号|₿ 暗号資産",
+0x2713:"チェックマーク|✓ レ点 確認",0x2714:"太いチェックマーク|✔ 確認",0x2705:"緑の四角いチェック|確認 完了",0x2716:"太いバツ|✖ バツ印",0x2717:"バツ|✗ バツ印",0x2718:"太いバツ（大）|✘",0x274C:"バツ印|❌ ダメ 禁止",0x274E:"四角いバツ印|ダメ",0x2610:"空欄のチェックボックス|□ 四角",0x2611:"チェック済みボックス|☑ 確認",0x2612:"バツ印ボックス|☒",0x26A0:"警告|⚠ 注意 危険",0x26A1:"高電圧|⚡ 雷 危険 電気",0x26D4:"進入禁止|⛔ 禁止",0x267F:"車椅子|♿ バリアフリー",0x267B:"リサイクル|♻ 再利用",0x262E:"平和の記号|ピースマーク",0x262F:"陰陽|いんよう",0x00A9:"著作権記号|© コピーライト",0x00AE:"登録商標記号|®",0x2122:"商標記号|™ トレードマーク",0x2116:"番号記号|№ ナンバー",0x00A7:"節記号|§ セクション",0x00B6:"段落記号|¶ パラグラフ",0x2020:"短剣符|† ダガー",0x2021:"二重短剣符|‡ ダガー",0x2022:"ビュレット|• 中点 箇条書き",0x2026:"三点リーダ|… 省略",0x00B7:"中点|・ ナカグロ",0x30FB:"カタカナ中点|・ ナカグロ",0x30FC:"長音記号|ー チョーオン",0x3005:"同上記号|々 繰り返し",0x3006:"しめ|〆",0x303D:"部分代用記号|〽",0x2103:"摂氏|℃ 温度 セルシウス",0x2109:"華氏|℉ 温度",0x00B0:"度|° 角度 温度",0x2126:"オーム|Ω 抵抗",0x212B:"オングストローム|Å 長さ",
+0x25A0:"黒い四角|■ しかく",0x25A1:"白い四角|□ しかく",0x25AA:"小さい黒四角|▪",0x25AB:"小さい白四角|▫",0x25B2:"黒い上向き三角|▲ さんかく",0x25B3:"白い上向き三角|△ さんかく",0x25B6:"黒い右向き三角|▶ 再生 さんかく",0x25BC:"黒い下向き三角|▼ さんかく",0x25BD:"白い下向き三角|▽ さんかく",0x25C0:"黒い左向き三角|◀ さんかく",0x25C6:"黒いダイヤ|◆ ひし形",0x25C7:"白いダイヤ|◇ ひし形",0x25CB:"白い丸|○ まる",0x25CF:"黒い丸|● まる",0x25CE:"二重丸|◎ まる",0x25EF:"大きな丸|◯ まる",0x2B1B:"大きな黒四角|■",0x2B1C:"大きな白四角|□",0x2B55:"大きな赤丸|⭕ まる 正解",
+0x2460:"丸付き1|① 数字 囲み",0x2461:"丸付き2|② 数字",0x2462:"丸付き3|③ 数字",0x2463:"丸付き4|④ 数字",0x2464:"丸付き5|⑤ 数字",0x2465:"丸付き6|⑥ 数字",0x2466:"丸付き7|⑦ 数字",0x2467:"丸付き8|⑧ 数字",0x2468:"丸付き9|⑨ 数字",0x2469:"丸付き10|⑩ 数字",
+0x2669:"四分音符|音楽 音符",0x266A:"八分音符|音楽 音符",0x266B:"連桁八分音符|音楽 音符",0x266C:"連桁十六分音符|音楽 音符",0x266D:"フラット|音楽 ♭ 変記号",0x266E:"ナチュラル|音楽 ♮",0x266F:"シャープ|音楽 ♯ 嬰記号",
+0x2654:"白いチェスのキング|チェス 将棋 ゲーム",0x2655:"白いチェスのクイーン|チェス ゲーム",0x2656:"白いチェスのルーク|チェス ゲーム",0x2657:"白いチェスのビショップ|チェス ゲーム",0x2658:"白いチェスのナイト|チェス ゲーム",0x2659:"白いチェスのポーン|チェス ゲーム",0x265A:"黒いチェスのキング|チェス ゲーム",0x265B:"黒いチェスのクイーン|チェス ゲーム",0x265C:"黒いチェスのルーク|チェス ゲーム",0x265D:"黒いチェスのビショップ|チェス ゲーム",0x265E:"黒いチェスのナイト|チェス ゲーム",0x265F:"黒いチェスのポーン|チェス ゲーム",
+0x260E:"電話|☎ でんわ",0x2709:"封筒|✉ メール 手紙",0x2708:"飛行機|✈ ひこうき",0x2702:"はさみ|✂ ハサミ",0x270F:"鉛筆|✏ えんぴつ",0x2712:"万年筆のペン先|✒ ペン",0x2695:"医療の杖|医療 病院",0x2696:"天秤|⚖ はかり 正義",0x2699:"歯車（設定）|⚙ ギア",0x2693:"錨|⚓ いかり 船",0x26F3:"旗とゴルフ穴|⛳ ゴルフ",0x26F5:"ヨット|⛵ 船",0x26FA:"テント|⛺ キャンプ",0x26FD:"ガソリンスタンド|⛽ 燃料",0x26EA:"教会|⛪ 建物",0x2615:"温かい飲み物|☕ コーヒー",0x2614:"雨傘|☔ かさ",0x2604:"彗星|☄ すいせい",0x2607:"雷|☇ かみなり",0x2618:"シャムロック|☘ クローバー",0x261D:"上を指す手|☝ 指",0x263A:"笑顔|☺ 顔",0x2639:"しかめ面|☹ 顔",0x2622:"放射能|☢ 危険",0x2623:"生物学的危険|☣ バイオハザード",0x2626:"正教会の十字|☦",0x262A:"星と三日月|☪ イスラム",0x2638:"法輪|☸ 仏教",0x2640:"女性記号|♀ メス",0x2642:"男性記号|♂ オス",0x2648:"牡羊座|♈ 星座",0x2649:"牡牛座|♉ 星座",0x264A:"双子座|♊ 星座",0x264B:"蟹座|♋ 星座",0x264C:"獅子座|♌ 星座",0x264D:"乙女座|♍ 星座",0x264E:"天秤座|♎ 星座",0x264F:"蠍座|♏ 星座",0x2650:"射手座|♐ 星座",0x2651:"山羊座|♑ 星座",0x2652:"水瓶座|♒ 星座",0x2653:"魚座|♓ 星座",
+0x1F300:"台風|たいふう 渦巻き サイクロン",0x1F302:"閉じた傘|かさ",0x1F303:"星空|ほし 夜",0x1F304:"山の日の出|ひので 朝日 山",0x1F305:"日の出|ひので 朝日",0x1F306:"夕方の街|夕方 街",0x1F307:"夕日|ゆうひ 夕方",0x1F309:"夜の橋|橋 夜",0x1F30C:"天の川|あまのがわ 星",0x1F310:"子午線の地球|ちきゅう 地球儀",0x1F311:"新月|つき 月",0x1F312:"三日月|つき 月",0x1F313:"上弦の月|つき 月",0x1F314:"満ちていく月|つき 月",0x1F315:"満月|つき 月 まんげつ",0x1F316:"欠けていく月|つき 月",0x1F317:"下弦の月|つき 月",0x1F318:"細い月|つき 月 三日月",0x1F31A:"新月の顔|つき 月 顔",0x1F31B:"上弦の月の顔|つき 月 顔",0x1F31C:"下弦の月の顔|つき 月 顔",0x1F31D:"満月の顔|つき 月 顔",0x1F320:"流れ星|ほし 流星",
+0x1F493:"鼓動するハート|ハート ドキドキ",0x1F494:"割れたハート|ハート 失恋",0x1F495:"2つのハート|ハート",0x1F496:"きらめくハート|ハート キラキラ",0x1F497:"大きくなるハート|ハート",0x1F498:"矢の刺さったハート|ハート キューピッド",0x1F499:"青いハート|ハート あお",0x1F49A:"緑のハート|ハート みどり",0x1F49B:"黄色いハート|ハート きいろ",0x1F49C:"紫のハート|ハート むらさき",0x1F49D:"リボンのハート|ハート プレゼント",0x1F49E:"回転するハート|ハート",0x1F49F:"ハートの飾り|ハート",0x1F5A4:"黒いハート|ハート くろ",0x1F90D:"白いハート|ハート しろ",0x1F90E:"茶色いハート|ハート ちゃいろ",0x1F9E1:"オレンジのハート|ハート オレンジ色",0x1FA75:"水色のハート|ハート みずいろ",0x1FA76:"灰色のハート|ハート グレー",0x1FA77:"ピンクのハート|ハート もも色"
+};
+
+/* ================= picker: English-token -> Japanese keyword dictionary ================= */
+var JP_TOKENS = {
+FACE:"顔 かお",SMILING:"笑顔 えがお",GRINNING:"笑顔",LAUGHING:"笑い わらい",TEARS:"涙 なみだ",JOY:"喜び",HEART:"ハート こころ 心",EYE:"目 め",EYES:"目 め",CAT:"猫 ねこ ネコ",DOG:"犬 いぬ イヌ",BIRD:"鳥 とり",FISH:"魚 さかな",FLOWER:"花 はな",TREE:"木 き",LEAF:"葉 は",SUN:"太陽 たいよう 晴れ",MOON:"月 つき",STAR:"星 ほし",CLOUD:"雲 くも",RAIN:"雨 あめ",SNOW:"雪 ゆき",FIRE:"火 ほのお 炎",WATER:"水 みず",WAVE:"波 なみ 海",EARTH:"地球 ちきゅう",GLOBE:"地球 ちきゅう",
+HAND:"手 て",FINGER:"指 ゆび",THUMB:"親指 おやゆび",FOOT:"足 あし",LEG:"脚 あし",ARM:"腕 うで",EAR:"耳 みみ",NOSE:"鼻 はな",MOUTH:"口 くち",TONGUE:"舌 した",TOOTH:"歯 は",BONE:"骨 ほね",BRAIN:"脳 のう",BABY:"赤ちゃん あかちゃん",BOY:"男の子 おとこ",GIRL:"女の子 おんな",MAN:"男 おとこ 人",WOMAN:"女 おんな 人",PERSON:"人 ひと",PEOPLE:"人々 人",FAMILY:"家族 かぞく",SKULL:"どくろ ガイコツ",GHOST:"おばけ ゴースト",ROBOT:"ロボット",ALIEN:"宇宙人 エイリアン",
+APPLE:"りんご リンゴ",BANANA:"バナナ",GRAPE:"ぶどう ブドウ",GRAPES:"ぶどう",ORANGE:"みかん オレンジ",LEMON:"レモン",PEACH:"桃 もも",PEAR:"梨 なし",CHERRY:"さくらんぼ チェリー",STRAWBERRY:"いちご イチゴ",CAKE:"ケーキ",PIZZA:"ピザ",BURGER:"ハンバーガー",HAMBURGER:"ハンバーガー",SUSHI:"寿司 すし",RICE:"ごはん 米",BREAD:"パン",CHEESE:"チーズ",MEAT:"肉 にく",CHICKEN:"鶏肉 チキン とり",EGG:"卵 たまご",COFFEE:"コーヒー",TEA:"お茶 ちゃ",BEER:"ビール",WINE:"ワイン",DRINK:"飲み物 のみもの",CANDY:"キャンディ あめ 飴",CHOCOLATE:"チョコレート チョコ",COOKIE:"クッキー",ICE:"氷 こおり アイス",CREAM:"クリーム アイス",
+CAR:"車 くるま",TAXI:"タクシー",BUS:"バス",TRAIN:"電車 でんしゃ 列車",AIRPLANE:"飛行機 ひこうき",PLANE:"飛行機",SHIP:"船 ふね",BOAT:"船 ふね ボート",BICYCLE:"自転車 じてんしゃ",ROCKET:"ロケット",HOUSE:"家 いえ",BUILDING:"建物 たてもの ビル",HOTEL:"ホテル",SCHOOL:"学校 がっこう",CASTLE:"城 しろ",CHURCH:"教会 きょうかい",TENT:"テント キャンプ",BRIDGE:"橋 はし",
+BALL:"ボール 球",GAME:"ゲーム",SPORT:"スポーツ",TROPHY:"トロフィー",MEDAL:"メダル",GUITAR:"ギター",MUSIC:"音楽 おんがく",MUSICAL:"音楽",NOTE:"音符 ノート",PIANO:"ピアノ",TRUMPET:"トランペット",VIOLIN:"バイオリン",DRUM:"ドラム",MICROPHONE:"マイク",HEADPHONE:"ヘッドホン",CAMERA:"カメラ 写真",BOOK:"本 ほん",PENCIL:"鉛筆 えんぴつ",PEN:"ペン",KEY:"鍵 かぎ",LOCK:"錠 ロック 鍵",PHONE:"電話 でんわ スマホ",TELEPHONE:"電話 でんわ",COMPUTER:"パソコン コンピューター",CLOCK:"時計 とけい",WATCH:"腕時計 時計",MONEY:"お金 かね",DOLLAR:"ドル お金",EURO:"ユーロ お金",YEN:"円 お金",GIFT:"プレゼント 贈り物",BALLOON:"風船 ふうせん",BELL:"ベル 鐘 かね",LIGHT:"ライト 光 ひかり",BULB:"電球 でんきゅう",
+ARROW:"矢印 やじるし",LEFT:"左 ひだり",RIGHT:"右 みぎ",UP:"上 うえ",DOWN:"下 した",UPWARDS:"上向き",DOWNWARDS:"下向き",LEFTWARDS:"左向き",RIGHTWARDS:"右向き",CHECK:"チェック 確認",CROSS:"バツ 十字 クロス",CIRCLE:"丸 まる 円",CIRCLED:"丸付き 囲み",SQUARE:"四角 しかく",TRIANGLE:"三角 さんかく",DIAMOND:"ダイヤ ひし形",BLACK:"黒 くろ",WHITE:"白 しろ",RED:"赤 あか",BLUE:"青 あお",GREEN:"緑 みどり",YELLOW:"黄 きいろ",ORANGE2:"オレンジ",PURPLE:"紫 むらさき",PINK:"ピンク 桃色",BROWN:"茶色 ちゃいろ",LARGE:"大きい",SMALL:"小さい",HEAVY:"太い",DOUBLE:"二重 ダブル",FULL:"全角",HALF:"半角",
+KISS:"キス",LOVE:"愛 ラブ",WEDDING:"結婚 けっこん",RING:"指輪 リング",GEM:"宝石 ほうせき",CROWN:"王冠 かんむり",HAT:"帽子 ぼうし",GLASSES:"眼鏡 めがね",SUNGLASSES:"サングラス",SHOE:"靴 くつ",SHIRT:"シャツ 服",DRESS:"ドレス 服",BAG:"かばん バッグ",UMBRELLA:"傘 かさ",SCISSORS:"はさみ ハサミ",HAMMER:"ハンマー",WRENCH:"レンチ",GEAR:"歯車 ギア 設定",MAGNET:"磁石 マグネット",BATTERY:"電池 バッテリー",BOMB:"爆弾 ばくだん",SWORD:"剣 けん",SHIELD:"盾 シールド",TOILET:"トイレ",BATH:"風呂 ふろ バス",BED:"ベッド 寝る",DOOR:"ドア 扉",CHAIR:"椅子 いす",TABLE:"テーブル 机",
+DOG2:"",PIG:"豚 ぶた ブタ",COW:"牛 うし",HORSE:"馬 うま",SHEEP:"羊 ひつじ",MONKEY:"猿 さる",MOUSE:"ねずみ マウス",RABBIT:"うさぎ ウサギ",BEAR:"熊 くま",PANDA:"パンダ",TIGER:"虎 とら",LION:"ライオン",FROG:"カエル かえる",SNAKE:"蛇 へび",TURTLE:"亀 かめ",OCTOPUS:"タコ たこ",WHALE:"クジラ くじら",DOLPHIN:"イルカ いるか",BEE:"蜂 はち",BUTTERFLY:"蝶 ちょう",BUG:"虫 むし",ANT:"アリ あり",SPIDER:"クモ くも",DRAGON:"龍 ドラゴン 竜",UNICORN:"ユニコーン",PENGUIN:"ペンギン",OWL:"フクロウ ふくろう",BAT:"コウモリ こうもり",WOLF:"狼 おおかみ",FOX:"狐 きつね",DEER:"鹿 しか",ELEPHANT:"象 ぞう",KOALA:"コアラ",KANGAROO:"カンガルー",SHARK:"サメ さめ",CRAB:"カニ かに",SHRIMP:"エビ えび",LOBSTER:"ロブスター",
+ROSE:"バラ ばら 花",TULIP:"チューリップ 花",SUNFLOWER:"ひまわり 花",BLOSSOM:"花 はな 桜",SAKURA:"桜 さくら",MAPLE:"かえで 紅葉 もみじ",MUSHROOM:"きのこ キノコ",CACTUS:"サボテン",PALM:"ヤシ",HERB:"ハーブ 草",CLOVER:"クローバー 幸運",
+WARNING:"警告 けいこく 注意",PROHIBITED:"禁止 きんし",RADIOACTIVE:"放射能 ほうしゃのう",RECYCLING:"リサイクル",WHEELCHAIR:"車椅子 くるまいす",PEACE:"平和 ピース",COPYRIGHT:"著作権 ちょさくけん",REGISTERED:"登録商標",TRADE:"商標",INFORMATION:"情報 案内",QUESTION:"疑問 はてな 質問",EXCLAMATION:"感嘆符 ビックリ",IDEOGRAPH:"漢字 かんじ 表意",ENCLOSED:"囲み かこみ",PARENTHESIS:"括弧 かっこ",BRACKET:"括弧 かっこ",QUOTATION:"引用符 クォート",FULLWIDTH:"全角 ぜんかく",DIGIT:"数字 すうじ",NUMBER:"数字 番号",LETTER:"文字 レター",CAPITAL:"大文字",SMALL2:""
+};
+delete JP_TOKENS.ORANGE2; delete JP_TOKENS.SMALL2; delete JP_TOKENS.DOG2;
+
+/* ================= picker: flags (regional-indicator pairs) ================= */
+var FLAGS = [["🇯🇵","日本|にほん ジャパン"],["🇺🇸","アメリカ|米国 USA"],["🇬🇧","イギリス|英国 UK"],["🇫🇷","フランス"],["🇩🇪","ドイツ"],["🇮🇹","イタリア"],["🇪🇸","スペイン"],["🇵🇹","ポルトガル"],["🇳🇱","オランダ"],["🇧🇪","ベルギー"],["🇨🇭","スイス"],["🇦🇹","オーストリア"],["🇸🇪","スウェーデン"],["🇳🇴","ノルウェー"],["🇩🇰","デンマーク"],["🇫🇮","フィンランド"],["🇮🇪","アイルランド"],["🇵🇱","ポーランド"],["🇬🇷","ギリシャ"],["🇹🇷","トルコ"],["🇷🇺","ロシア"],["🇺🇦","ウクライナ"],["🇨🇳","中国|ちゅうごく"],["🇹🇼","台湾|たいわん"],["🇭🇰","香港|ホンコン"],["🇰🇷","韓国|かんこく"],["🇮🇳","インド"],["🇹🇭","タイ"],["🇻🇳","ベトナム"],["🇮🇩","インドネシア"],["🇲🇾","マレーシア"],["🇸🇬","シンガポール"],["🇵🇭","フィリピン"],["🇦🇺","オーストラリア"],["🇳🇿","ニュージーランド"],["🇨🇦","カナダ"],["🇲🇽","メキシコ"],["🇧🇷","ブラジル"],["🇦🇷","アルゼンチン"],["🇨🇱","チリ"],["🇵🇪","ペルー"],["🇪🇬","エジプト"],["🇿🇦","南アフリカ"],["🇳🇬","ナイジェリア"],["🇰🇪","ケニア"],["🇸🇦","サウジアラビア"],["🇦🇪","UAE|アラブ首長国連邦"],["🇮🇱","イスラエル"],["🇮🇷","イラン"],["🇮🇶","イラク"],["🇵🇰","パキスタン"],["🇧🇩","バングラデシュ"],["🇱🇰","スリランカ"],["🇳🇵","ネパール"],["🇲🇲","ミャンマー"],["🇰🇭","カンボジア"],["🇱🇦","ラオス"],["🇲🇳","モンゴル"],["🇮🇸","アイスランド"],["🇪🇪","エストニア"],["🇱🇻","ラトビア"],["🇱🇹","リトアニア"],["🇨🇿","チェコ"],["🇸🇰","スロバキア"],["🇭🇺","ハンガリー"],["🇷🇴","ルーマニア"],["🇧🇬","ブルガリア"],["🇭🇷","クロアチア"],["🇷🇸","セルビア"],["🇸🇮","スロベニア"],["🇧🇦","ボスニア"],["🇲🇪","モンテネグロ"],["🇲🇰","北マケドニア"],["🇦🇱","アルバニア"],["🇲🇹","マルタ"],["🇱🇺","ルクセンブルク"],["🇲🇨","モナコ"],["🇦🇩","アンドラ"],["🇱🇮","リヒテンシュタイン"],["🇨🇾","キプロス"],["🇬🇪","ジョージア"],["🇦🇲","アルメニア"],["🇦🇿","アゼルバイジャン"],["🇰🇿","カザフスタン"],["🇺🇿","ウズベキスタン"],["🇹🇲","トルクメニスタン"],["🇰🇬","キルギス"],["🇹🇯","タジキスタン"],["🇦🇫","アフガニスタン"],["🇱🇧","レバノン"],["🇯🇴","ヨルダン"],["🇸🇾","シリア"],["🇾🇪","イエメン"],["🇶🇦","カタール"],["🇰🇼","クウェート"],["🇧🇭","バーレーン"],["🇴🇲","オマーン"],["🇱🇰2",""]] ;
+FLAGS = FLAGS.filter(function(f){ return f[1]; });
+
+/* ================= picker: catalog builders ================= */
+function jpOf(dict, cp){
+  var v = dict[cp]; if (!v) return null;
+  var p = v.split("|");
+  return { name: p[0], kw: p[1] || "" };
+}
+function kwFromName(en){
+  var toks = en.replace(/[<>\-]/g, " ").split(/\s+/), out = [];
+  toks.forEach(function(t){ if (JP_TOKENS[t]) out.push(JP_TOKENS[t]); });
+  return out.join(" ");
+}
+function makeItem(glyph, cp, cat, pop){
+  var en = cp != null ? charName(cp) : "";
+  var jp = cp != null ? (cp >= 0x1F600 && cp <= 0x1F644 ? { name: JP_FACES[cp - 0x1F600], kw: "" } : (jpOf(JP_DICT, cp) || jpOf(SYM_JP, cp))) : null;
+  /* dg: display glyph. For BMP codepoints Noto Color Emoji covers, the
+     FE0F emoji-presentation form (emojiDisplay) is what must be painted,
+     otherwise iOS keeps its own Apple-style glyph (e.g. ❤ U+2764).
+     Longer ready-made sequences (POPULAR items, flags) keep their own
+     string. g stays the copy string; buildEmojiItems points g at dg so
+     the emoji picker copies the standard emoji form, while the symbol
+     picker keeps copying the bare character. */
+  var dg = cp != null ? emojiDisplay(cp) : glyph;
+  if (dg.length < glyph.length) dg = glyph;
+  return { g: glyph, dg: dg, cp: cp, cat: cat, pop: !!pop,
+    jp: jp ? jp.name : "", kw: ((jp ? jp.kw : "") + " " + kwFromName(en)).trim(), en: en };
+}
+function emojiCategory(cp, en){
+  /* Token-based matching: substring tests would misfire (EAR in HEART,
+     CAR in CARD, ARM in ALARM), so compare whole words from the name. */
+  var toks = en.split(/[\s\-]+/);
+  function has(){ for (var i = 0; i < arguments.length; i++) if (toks.indexOf(arguments[i]) >= 0) return true; return false; }
+  if ((cp >= 0x1F600 && cp <= 0x1F64F) || has("FACE") || (cp >= 0x1FAE0 && cp <= 0x1FAE9)) return "face";
+  if (has("SUN","MOON","CLOUD","SNOW","RAIN","FLOWER","TREE","LEAF","PLANT","ROSE","TULIP","BLOSSOM","GLOBE","EARTH","OCEAN","DROPLET") && cp < 0x1F400) return "nature";
+  if ((cp >= 0x1F400 && cp <= 0x1F43F) || (cp >= 0x1F980 && cp <= 0x1F9A2) || (cp >= 0x1FAB0 && cp <= 0x1FAB6)
+      || has("CAT","DOG","BIRD","FISH","HORSE","PIG","COW","MOUSE","RABBIT","BEAR","TIGER","LION","FROG","MONKEY","SNAKE","TURTLE","WHALE","DOLPHIN","BEE","BUTTERFLY","BUG","SPIDER","DRAGON","UNICORN","PENGUIN","OWL","BAT","WOLF","FOX","DEER","ELEPHANT","KOALA","PANDA","OCTOPUS","CRAB","SHRIMP","SQUID","LOBSTER","SHARK","CROCODILE","ZEBRA","GORILLA","CAMEL","GOAT","SHEEP","CHICKEN","DUCK","EAGLE","SWAN","PEACOCK","FLAMINGO","HIPPOPOTAMUS","RHINOCEROS","KANGAROO","SKUNK","OTTER","SLOTH")) return "animal";
+  if ((cp >= 0x1F32D && cp <= 0x1F37F) || (cp >= 0x1F950 && cp <= 0x1F96F) || (cp >= 0x1F9C0 && cp <= 0x1F9CB)
+      || (cp >= 0x1FAD0 && cp <= 0x1FAD9)
+      || has("GRAPES","MELON","ORANGE","LEMON","BANANA","PINEAPPLE","MANGO","APPLE","PEAR","PEACH","CHERRIES","STRAWBERRY","KIWI","TOMATO","COCONUT","AVOCADO","AUBERGINE","POTATO","CARROT","CORN","PEPPER","CUCUMBER","LETTUCE","BROCCOLI","GARLIC","ONION","MUSHROOM","PEANUTS","CHESTNUT","BREAD","CROISSANT","BAGUETTE","PRETZEL","BAGEL","PANCAKES","WAFFLE","CHEESE","MEAT","POULTRY","STEAK","BACON","HAMBURGER","FRIES","PIZZA","SANDWICH","TACO","BURRITO","SALAD","SPAGHETTI","RAMEN","CURRY","SUSHI","BENTO","DUMPLING","ODEN","DANGO","SENBEI","ONIGIRI","RICE","CAKE","PIE","CUSTARD","HONEY","MILK","COFFEE","TEA","SAKE","WINE","COCKTAIL","BEER","POPCORN","SALT","BUTTER","CHOCOLATE","CANDY","COOKIE","DOUGHNUT")
+      || (" " + en + " ").indexOf(" ICE CREAM ") >= 0 || (" " + en + " ").indexOf(" HOT DOG ") >= 0) return "food";
+  if ((cp >= 0x1F300 && cp <= 0x1F32C) || (cp >= 0x1F330 && cp <= 0x1F335) || (cp >= 0x1FAB7 && cp <= 0x1FABF)) return "nature";
+  if (has("CAR","TAXI","BUS","MINIBUS","TRUCK","LORRY","AMBULANCE","VEHICLE","LOCOMOTIVE","TRAIN","METRO","TRAM","SHIP","BOAT","AIRPLANE","HELICOPTER","ROCKET","BICYCLE","MOTORCYCLE","SCOOTER","FERRY","TRACTOR","MONORAIL","CABLEWAY","SATELLITE")) return "travel";
+  if (has("HAND","FINGER","THUMB","FIST","PALM","FOOT","LEG","ARM","EAR","EYE","EYES","NOSE","MOUTH","TONGUE","TOOTH","BONE","BRAIN","PERSON","MAN","WOMAN","BOY","GIRL","BABY","CHILD","ADULT","FAMILY","COUPLE","SILHOUETTE","SKULL","GHOST","ALIEN","ROBOT","CLOWN","OGRE","GOBLIN","SUPERHERO","SUPERVILLAIN","MERPERSON","FAIRY","VAMPIRE","ZOMBIE","GENIE","ELF","MAGE","PRINCE","PRINCESS","SANTA","DANCER","SINGER","ARTIST","TEACHER","FARMER","COOK","STUDENT","OFFICER","DETECTIVE","GUARD","WORKER","SCIENTIST","ASTRONAUT","FIREFIGHTER","PILOT","JUDGE","POLICE")
+      || (cp >= 0x1F440 && cp <= 0x1F487) || (cp >= 0x1F9D1 && cp <= 0x1F9DF) || (cp >= 0x1F3FB && cp <= 0x1F3FF)) return "people";
+  if ((cp >= 0x1F680 && cp <= 0x1F6FF) || (cp >= 0x1F3D4 && cp <= 0x1F3F0) || (cp >= 0x1F5FB && cp <= 0x1F5FE)) return "travel";
+  if ((cp >= 0x1F3A0 && cp <= 0x1F3D3) || cp === 0x1F9E9
+      || has("BALL","TROPHY","MEDAL","DARTS","BOWLING","FISHING","SKIING","SURFING","SWIMMING","CYCLING","RUNNING","JUGGLING","KITE","GAME","DICE","PUZZLE","THEATRE","CIRCUS","TICKET")
+      || (" " + en + " ").indexOf(" ROLLER COASTER ") >= 0 || (" " + en + " ").indexOf(" FERRIS WHEEL ") >= 0 || (" " + en + " ").indexOf(" CAROUSEL ") >= 0) return "activity";
+  if (cp >= 0x1F300) return "object";
+  return "symbol";
+}
+var POPULAR = ["😀","😂","🤣","😊","😍","😘","😎","🤔","😴","😷","🥳","😭","😱","🙏","👍","👎","👏","💪","👀","🙌","❤️","💔","🔥","⭐","🌟","✨","💯","🎉","🎂","🎁","🌸","🌈","☀️","🌙","⚡","💧","🐶","🐱","🐰","🐻","🐼","🦁","🐷","🐸","🦄","🐙","🍀","🍎","🍓","🍣","🍔","🍕","🍰","🍺","☕","🚗","✈️","🚀","🚲","⚽","⚾","🎮","🎲","🎵","🎸","📱","💻","📷","💡","🔑","💰","💎","⏰","📌","✏️","✂️","🔒","❗","❓","⭕","❌","✅","♻️","⚠️","🏠","🏫","🏥","🌊","❄️","🍁","🌻","🦋","🐢","🐬","🍜","🍩","🍦","🧸","👶","👧","👦","👩","👨","🐵","🙈","🙉","🙊","🐔","🐧","🦉","🐳","🌍","🗼","🎡","🎢","🏆","🥇","🎯","🏀","🎾","🎤","🎧","🎹","📚","✉️","☎️","🔋","🛒","🚑","🚒","🚓","🚌","🚃","⛵","🏝️","⛺","🌋","🗻","🌅","🌃","💤","💢","💦","💨","👟","👕","👗","🎓","💍","👑"];
+var EMOJI_ITEMS = null, SYMBOL_ITEMS = null;
+/* The two pickers are split strictly by kind: pictographs that are
+   emoji (including the SMP colour hearts U+1F493–1F49F, U+1F5A4,
+   U+1F90D/U+1F90E, U+1F9E1, U+1FA75–1FA77 and the sky/weather set
+   U+1F300–1F320 — rainbow, sunrise, moons, shooting star…) live in
+   the emoji picker only, while BMP marks and other symbol-block
+   characters live in the symbol picker only. Nothing is in both. */
+function buildEmojiItems(){
+  if (EMOJI_ITEMS) return EMOJI_ITEMS;
+  var items = [], seenG = {}, seenCp = {};
+  function add(it){ if (seenG[it.g]) return; seenG[it.g] = 1; if (it.cp != null) seenCp[it.cp] = 1; items.push(it); }
+  POPULAR.forEach(function(g){
+    var cp = g.codePointAt(0);
+    /* Symbol-block characters (BMP marks such as ❤ U+2764, ⭐ U+2B50,
+       ✅ U+2705, ⚡ U+26A1) are not emoji-picker items even when popular:
+       they live only in the symbol picker, so the two never duplicate.
+       SMP pictographs in POPULAR (🌈 and the like) are emoji and stay. */
+    if (cp < 0x1F300) return;
+    var it = makeItem(g, cp, emojiCategory(cp, charName(cp)), true);
+    add(it);
+  });
+  FLAGS.forEach(function(f){
+    var p = f[1].split("|");
+    items.push({ g: f[0], cp: null, cat: "flag", pop: false, jp: p[0], kw: p[1] || "", en: "FLAG" });
+    seenG[f[0]] = 1;
+  });
+  /* Only the SMP pictograph ranges belong to the emoji picker. The BMP
+     symbol blocks (U+2600–27BF marks/dingbats, arrows, enclosed forms…)
+     and the SMP game/enclosed blocks (U+1F000–1F2FF: mahjong, playing
+     cards, squared ideographs…) are symbols, not emoji, and are covered
+     by the symbol picker instead — nothing appears in both pickers. */
+  var ranges = [[0x1F600,0x1F64F],[0x1F300,0x1F5FF],[0x1F680,0x1F6FF],[0x1F900,0x1F9FF],[0x1FA70,0x1FAFF]];
+  ranges.forEach(function(r){
+    for (var cp = r[0]; cp <= r[1]; cp++){
+      if (seenCp[cp]) continue;
+      if (cp >= 0x1F1E6 && cp <= 0x1F1FF) continue;
+      /* U+1F46A FAMILY has no glyph in Noto Color Emoji (there it exists
+         only as ZWJ sequences), so it would render in the OS emoji style.
+         Keep it out of the picker; it remains in the Unicode browser. */
+      if (cp === 0x1F46A) continue;
+      var en = charName(cp);
+      if (!en || en.charAt(0) === "<") continue;
+      var cat = emojiCategory(cp, en);
+      /* Safety net: anything that still classifies as a symbol stays out
+         of the emoji picker and lives only in the symbol picker. */
+      if (cat === "symbol") continue;
+      var it = makeItem(String.fromCodePoint(cp), cp, cat, false);
+      it.g = it.dg; /* emoji picker copies the emoji-presentation form */
+      add(it);
+    }
+  });
+  EMOJI_ITEMS = items;
+  return items;
+}
+function buildSymbolItems(){
+  if (SYMBOL_ITEMS) return SYMBOL_ITEMS;
+  var items = [], seen = {};
+  function addCp(cp, cat){
+    if (seen[cp]) return;
+    var en = charName(cp);
+    if (!en || en.charAt(0) === "<") return;
+    seen[cp] = 1;
+    var jp = jpOf(SYM_JP, cp);
+    var it = makeItem(String.fromCodePoint(cp), cp, cat, false);
+    if (jp){ it.jp = jp.name; it.kw = (jp.kw + " " + it.kw).trim(); }
+    items.push(it);
+  }
+  function range(a, b, cat){ for (var cp = a; cp <= b; cp++) addCp(cp, cat); }
+  function list(arr, cat){ arr.forEach(function(cp){ addCp(cp, cat); }); }
+  /* mark: hearts, stars, checks, zodiac, popular marks. Only the BMP
+     suit/text hearts (❤ U+2764, ♥ U+2665, ♡ U+2661…) belong here.
+     The SMP colour hearts (U+1F493–1F49F, U+1F5A4, U+1F90D…) and the
+     sky/weather pictographs U+1F300–1F320 (cyclone, sunrise, rainbow,
+     moons, shooting star…) are emoji, so they live in the emoji
+     picker only and are NOT listed here. */
+  list([0x2764,0x2665,0x2661,0x2763,0x2766,0x2767], "mark");
+  list([0x2605,0x2606,0x2726,0x2727,0x2728,0x2729,0x2733,0x2734,0x2736,0x2737,0x2747,0x2B50,0x2B51,0x2B52], "mark");
+  list([0x2713,0x2714,0x2716,0x2717,0x2718,0x2719,0x271A,0x271C,0x271D,0x2720,0x2721,0x2705,0x274C,0x274E,0x2753,0x2754,0x2755,0x2757,0x203C,0x2049,0x2610,0x2611,0x2612,0x26A0,0x26A1,0x267B,0x267E,0x267F,0x262E,0x262F,0x2638,0x2626,0x262A,0x26D4,0x2B55,0x00A9,0x00AE,0x2122,0x2139,0x24C8], "mark");
+  range(0x2640, 0x2653, "mark");
+  list([0x2600,0x2601,0x2602,0x2603,0x2604,0x2614,0x2615,0x2618,0x261D,0x2620,0x2622,0x2623,0x2639,0x263A,0x263B,0x263C,0x2695,0x2696,0x26BD,0x26BE,0x26C4,0x26C5,0x26CE,0x26EA,0x26F2,0x26F3,0x26F5,0x26FA,0x26FD], "mark");
+  range(0x2190, 0x21FF, "arrow"); range(0x2900, 0x297F, "arrow"); range(0x27F0, 0x27FF, "arrow"); range(0x2B00, 0x2B0F, "arrow");
+  range(0x2200, 0x22FF, "math"); range(0x2A00, 0x2AFF, "math"); list([0x00B1,0x00D7,0x00F7], "math");
+  range(0x25A0, 0x25FF, "shape"); range(0x2B10, 0x2BFF, "shape");
+  range(0x2460, 0x24FF, "enclosed"); range(0x3200, 0x32FF, "enclosed"); range(0x3300, 0x33FF, "enclosed");
+  range(0x1F100, 0x1F1DF, "enclosed"); range(0x1F200, 0x1F2FF, "enclosed");
+  range(0x21, 0x2F, "punct"); range(0x3A, 0x40, "punct"); range(0x5B, 0x60, "punct"); range(0x7B, 0x7E, "punct");
+  for (var cp2 = 0x2000; cp2 <= 0x206F; cp2++){ var n2 = charName(cp2); if (n2 && !/SPACE|JOINER|INVISIBLE|SEPARATOR/.test(n2)) addCp(cp2, "punct"); }
+  range(0x2E00, 0x2E7F, "punct"); range(0x3001, 0x303F, "punct");
+  range(0xFF01, 0xFF0F, "punct"); range(0xFF1A, 0xFF20, "punct"); range(0xFF3B, 0xFF40, "punct"); range(0xFF5B, 0xFF65, "punct");
+  list([0x00A1,0x00A6,0x00A7,0x00AB,0x00B6,0x00B7,0x00BB,0x00BF,0x30FB,0x30FC], "punct");
+  range(0x20A0, 0x20CF, "currency"); list([0x00A2,0x00A3,0x00A4,0x00A5,0xFFE0,0xFFE1,0xFFE2,0xFFE3,0xFFE4,0xFFE5,0xFFE6], "currency");
+  range(0x2100, 0x214F, "letter");
+  range(0x2300, 0x23FF, "tech"); range(0x2400, 0x243F, "tech"); list([0x00B0], "tech");
+  range(0x2500, 0x257F, "box"); range(0x2580, 0x259F, "box");
+  list([0x2669,0x266A,0x266B,0x266C,0x266D,0x266E,0x266F], "music"); range(0x1D100, 0x1D1FF, "music"); range(0x1D200, 0x1D24F, "music");
+  range(0x2654, 0x2667, "game"); range(0x1F000, 0x1F02F, "game"); range(0x1F030, 0x1F09F, "game"); range(0x1F0A0, 0x1F0FF, "game"); range(0x1FA00, 0x1FA6F, "game");
+  range(0x2700, 0x27BF, "dingbat"); range(0x1F650, 0x1F67F, "dingbat");
+  range(0x2600, 0x26FF, "misc"); range(0x1D300, 0x1D35F, "misc");
+  /* All SMP pictographs (faces, people, animals, food, travel,
+     objects, colour hearts, sky/weather…) stay in the emoji picker
+     only; the symbol-side SMP ranges are just the game and enclosed
+     blocks, which are symbols rather than emoji. */
+  SYMBOL_ITEMS = items;
+  return items;
+}
+var EMOJI_CATS = [["pop","よく使う"],["face","顔・感情"],["people","人・体"],["animal","動物・生き物"],["food","食べ物・飲み物"],["nature","自然・天気"],["travel","乗り物・場所"],["activity","スポーツ・遊び"],["object","物・道具"],["flag","国旗"]];
+var SYM_CATS = [["all","すべて"],["mark","マーク・星・ハート"],["arrow","矢印"],["math","数学記号"],["shape","図形"],["enclosed","囲み文字"],["punct","句読点・括弧"],["currency","通貨"],["letter","文字風の記号"],["tech","技術・時計"],["box","罫線・ブロック"],["music","音楽"],["game","チェス・トランプ"],["dingbat","装飾記号"],["misc","その他"]];
+var picker = { mode: "emoji", cat: { emoji: "pop", symbol: "all" }, q: "", filtered: [], selected: null, built: false };
+function pickerItems(){ return picker.mode === "emoji" ? buildEmojiItems() : buildSymbolItems(); }
+function pickerCats(){ return picker.mode === "emoji" ? EMOJI_CATS : SYM_CATS; }
+function itemMatches(it, q){
+  if (!q) return true;
+  if (it.g === q || it.g.indexOf(q) >= 0) return true;
+  if (it.dg && (it.dg === q || it.dg.indexOf(q) >= 0)) return true;
+  var hay = (it.jp + " " + it.kw + " " + it.en.toLowerCase() + " " + (it.cp != null ? uplus(it.cp).toLowerCase() : "")).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(function(w){ return !w || hay.indexOf(w) >= 0; });
+}
+function renderPicker(){
+  var cats = pickerCats(), cur = picker.cat[picker.mode];
+  $("pickGrid").classList.toggle("emoji-mode", picker.mode === "emoji");
+  $("pickCats").innerHTML = cats.map(function(c){
+    return '<button type="button" class="pchip" data-cat="'+c[0]+'" aria-pressed="'+(c[0]===cur && !picker.q)+'">'+c[1]+'</button>';
+  }).join("");
+  $("pickCats").querySelectorAll(".pchip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      picker.cat[picker.mode] = ch.getAttribute("data-cat");
+      picker.q = ""; $("pickInput").value = "";
+      renderPicker();
+    });
+  });
+  var all = pickerItems(), list;
+  if (picker.q){
+    list = all.filter(function(it){ return itemMatches(it, picker.q); }).slice(0, 600);
+    $("pickCount").textContent = "「" + picker.q + "」の検索結果：" + list.length + "件" + (list.length >= 600 ? "（上限まで表示）" : "");
+  } else if (picker.mode === "emoji" && cur === "pop"){
+    list = all.filter(function(it){ return it.pop; });
+    $("pickCount").textContent = "よく使う絵文字：" + list.length + "件";
+  } else if (picker.mode === "symbol" && cur === "all"){
+    list = all.slice(0, 1200);
+    $("pickCount").textContent = "すべての記号：" + all.length + "件" + (all.length > 1200 ? "（先頭1,200件を表示。検索やカテゴリで絞り込めます）" : "");
+  } else {
+    list = all.filter(function(it){ return it.cat === cur; });
+    var label = cats.filter(function(c){ return c[0] === cur; })[0];
+    $("pickCount").textContent = (label ? label[1] : "") + "：" + list.length + "件";
+  }
+  picker.filtered = list;
+  $("pickGrid").innerHTML = list.map(function(it, i){
+    var label = it.jp || it.en;
+    var ec = (it.cp != null && isNceBmp(it.cp)) ? " ecell" : "";
+    return '<button type="button" class="pcell'+ec+'" data-i="'+i+'" aria-label="'+escapeHTML(label)+'をコピー">'
+      + '<span class="g">'+escapeHTML(it.dg || it.g)+'</span><span class="n">'+escapeHTML(label)+'</span></button>';
+  }).join("");
+  $("pickEmpty").hidden = list.length > 0;
+  $("pickGrid").querySelectorAll(".pcell").forEach(function(cell){
+    cell.addEventListener("click", function(){
+      selectPick(picker.filtered[parseInt(cell.getAttribute("data-i"), 10)], cell);
+    });
+  });
+}
+function selectPick(it, cell){
+  if (!it) return;
+  picker.selected = it;
+  $("pickGrid").querySelectorAll(".pcell").forEach(function(c){ c.classList.remove("sel"); });
+  if (cell) cell.classList.add("sel");
+  $("pvGlyph").textContent = it.dg || it.g;
+  $("pvGlyph").classList.toggle("emoji-mode", picker.mode === "emoji" || (it.cp != null && isNceBmp(it.cp)));
+  $("pvName").textContent = it.jp || it.en || it.g;
+  $("pvSub").textContent = (it.cp != null ? uplus(it.cp) + " ・ " : "") + (it.en || "");
+  $("pvDetail").style.display = it.cp != null ? "" : "none";
+  $("pvFav").style.display = it.cp != null ? "" : "none";
+  updatePvFav();
+  $("pickPreview").hidden = false;
+  copyText(it.g, it.jp || it.en || it.g);
+}
+function updatePvFav(){
+  var it = picker.selected;
+  if (!it || it.cp == null) return;
+  var on = state.favorites.has(it.cp);
+  $("pvFav").textContent = on ? "★ お気に入り登録済み" : "☆ お気に入り";
+  $("pvFav").classList.toggle("fav-on", on);
+}
+$("pvCopy").addEventListener("click", function(){ if (picker.selected) copyText(picker.selected.g, picker.selected.jp || picker.selected.en); });
+$("pvFav").addEventListener("click", function(){
+  var it = picker.selected; if (!it || it.cp == null) return;
+  if (state.favorites.has(it.cp)){ state.favorites.delete(it.cp); toast("お気に入りから外しました"); }
+  else { state.favorites.add(it.cp); toast("お気に入りに追加しました"); }
+  saveFavorites(); updateFavBtnCountOnly(); updatePvFav();
+});
+$("pvDetail").addEventListener("click", function(){ if (picker.selected && picker.selected.cp != null) openDetail(picker.selected.cp); });
+$("pickForm").addEventListener("submit", function(e){ e.preventDefault(); picker.q = $("pickInput").value.trim(); renderPicker(); });
+$("pickInput").addEventListener("input", function(){ picker.q = $("pickInput").value.trim(); renderPicker(); });
+$("pickModes").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click", function(){
+    picker.mode = b.getAttribute("data-mode");
+    /* The preview bar belongs to the other mode's selection; hide it so a
+       stale emoji/symbol is not left on screen after switching. */
+    picker.selected = null;
+    $("pickPreview").hidden = true;
+    $("pickModes").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    $("pickInput").placeholder = picker.mode === "emoji" ? "例：ねこ / ハート / 笑顔 / 車 / 星" : "例：矢印 / チェック / 星 / 円 / 音符";
+    renderPicker();
+  });
+});
+
+/* ================= Noto Color Emoji preload =================
+   The webfont is split into many unicode-range subsets that a browser
+   downloads lazily, character by character. Until a subset arrives, its
+   emoji are painted with the platform emoji font (Apple style on iOS),
+   which is why the picker could look like a mix of two emoji sets.
+   Fetch every subset the picker needs up front, then repaint. */
+var emojiFontPreloadStarted = false;
+function preloadEmojiFont(){
+  if (emojiFontPreloadStarted || !document.fonts || !document.fonts.load) return;
+  emojiFontPreloadStarted = true;
+  try {
+    var s = "";
+    buildEmojiItems().forEach(function(it){ s += it.g + (it.dg || ""); });
+    buildSymbolItems().forEach(function(it){ s += (it.dg || ""); });
+    document.fonts.load('32px "Noto Color Emoji"', s).then(function(){
+      if (picker.built && !$("emojiApp").hidden) renderPicker();
+    }, function(){});
+  } catch(e){}
+}
+
+/* ================= mode switching (launcher) ================= */
+function setMode(m){
+  $("launcher").hidden = m !== "home";
+  $("modebar").hidden = m === "home";
+  $("emojiApp").hidden = m !== "emoji";
+  $("unicodeApp").hidden = m !== "unicode";
+  document.querySelectorAll("#modebar [data-goto]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-goto") === m ? "true" : "false");
+  });
+  if (m === "emoji"){
+    if (!picker.built){ picker.built = true; renderPicker(); }
+    preloadEmojiFont();
+  }
+  window.scrollTo({ top: 0 });
+}
+$("openEmoji").addEventListener("click", function(){ setMode("emoji"); });
+$("openUnicode").addEventListener("click", function(){ setMode("unicode"); });
+document.querySelectorAll("#modebar [data-goto]").forEach(function(b){
+  b.addEventListener("click", function(){ setMode(b.getAttribute("data-goto")); });
 });
 
 /* ================= init ================= */
+/* Warm up the few emoji subsets the launcher cards show, so their sample
+   emoji are Noto Color Emoji from the start rather than the OS style. */
+if (document.fonts && document.fonts.load){
+  try { document.fonts.load('37px "Noto Color Emoji"', "😀🐱🍣❤️⭐🚗"); } catch(e){}
+}
 applySettings();
 updateFavBtnCountOnly();
 updateHistCount();
