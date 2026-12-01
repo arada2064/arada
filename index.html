@@ -403,7 +403,7 @@
           <button class="mode-card" id="openEmoji" type="button">
             <span class="samples" aria-hidden="true">😀 🐱 🍣 ❤️ ⭐ 🚗</span>
             <span class="mode-title">絵文字・記号を探す</span>
-            <span class="mode-desc">「ねこ」「ハート」「矢印」「笑顔」のような日本語の言葉で検索して、タップでコピーできます。顔・動物・食べ物・乗り物などの絵文字と、矢印・数学記号・図形・囲み文字などの記号が探せます。</span>
+            <span class="mode-desc">「ねこ」「ハート」「矢印」「笑顔」のような日本語の言葉で検索して、タップで選んでプレビューからコピーできます。顔・動物・食べ物・乗り物などの絵文字と、矢印・数学記号・図形・囲み文字などの記号が探せます。</span>
             <span class="mode-go">絵文字・記号を開く →</span>
           </button>
           <button class="mode-card" id="openUnicode" type="button">
@@ -441,7 +441,7 @@
           </label>
           <button class="btn btn-primary" type="submit">検索</button>
         </form>
-        <div class="search-hints" aria-label="検索の例">
+        <div class="search-hints" id="searchHints" hidden aria-label="検索の例">
           <button type="button" class="hint" data-q="あ">文字 <b>あ</b></button>
           <button type="button" class="hint" data-q="U+1F600">コード <b>U+1F600</b></button>
           <button type="button" class="hint" data-q="桜">漢字 <b>桜</b></button>
@@ -645,6 +645,14 @@
                 <button type="button" data-val="dec">10進数</button>
               </div>
             </div>
+            <div class="set-row">
+              <div class="set-label">検索の例のボタン</div>
+              <div class="seg" id="segShowHints">
+                <button type="button" data-val="on">表示する</button>
+                <button type="button" data-val="off">表示しない</button>
+              </div>
+              <div class="set-desc">Unicode検索欄の下に出る「文字 あ」「コード U+1F600」「漢字 桜」「名称 arrow」「16進 0x20AC」「ランダムな文字を開く」の例のボタンの表示を切り替えます。初期設定は「表示しない」です。</div>
+            </div>
           </div>
 
           <div class="set-card">
@@ -687,7 +695,7 @@
       <div class="pick-wrap">
         <div class="pick-head">
           <h2>絵文字・記号を探す</h2>
-          <p>公式リスト（Emoji 18.0）の全絵文字3,963件とコンポーネント9件を収録。肌の色・性別・複数人の組み合わせなどのバリエーションもすべて含まれます。タップすると、そのままコピーされます。</p>
+          <p>公式リスト（Emoji 18.0）の全絵文字3,963件とコンポーネント9件を収録。肌の色・性別・複数人の組み合わせなどのバリエーションもすべて含まれます。タップすると選択画面（プレビュー）が表示され、そこからコピーできます。</p>
         </div>
         <form class="search-row" id="pickForm" role="search">
           <label class="search-box">
@@ -1545,8 +1553,8 @@ $("convCodeCopy").addEventListener("click", function(){
 });
 
 /* ================= settings ================= */
-var settings = { accent:"", theme:"auto", glyphWeight:"400", uiWeight:"normal", glyphSize:"medium", pageSize:144, showCode:"on", codeFormat:"uplus" };
-var SETTINGS_DEFAULTS = { accent:"", theme:"auto", glyphWeight:"400", uiWeight:"normal", glyphSize:"medium", pageSize:144, showCode:"on", codeFormat:"uplus" };
+var settings = { accent:"", theme:"auto", glyphWeight:"400", uiWeight:"normal", glyphSize:"medium", pageSize:144, showCode:"on", codeFormat:"uplus", showHints:"off" };
+var SETTINGS_DEFAULTS = { accent:"", theme:"auto", glyphWeight:"400", uiWeight:"normal", glyphSize:"medium", pageSize:144, showCode:"on", codeFormat:"uplus", showHints:"off" };
 /* ---- persistence: settings & favorites are kept in this browser (localStorage) ---- */
 var STORAGE_SETTINGS_KEY = "unicodeapuri.settings.v1";
 var STORAGE_FAV_KEY = "unicodeapuri.favorites.v1";
@@ -1573,6 +1581,7 @@ function loadPersisted(){
     settings.pageSize = parseInt(settings.pageSize, 10);
     if ([72,144,288,576].indexOf(settings.pageSize) < 0) settings.pageSize = 144;
     if (["on","off"].indexOf(settings.showCode) < 0) settings.showCode = "on";
+    if (["on","off"].indexOf(settings.showHints) < 0) settings.showHints = "off";
     if (["uplus","hex","dec"].indexOf(settings.codeFormat) < 0) settings.codeFormat = "uplus";
     if (typeof settings.accent !== "string" || (settings.accent && !/^#[0-9a-fA-F]{6}$/.test(settings.accent))) settings.accent = "";
   } catch(e){}
@@ -1651,6 +1660,9 @@ function applySettings(){
   segSet("segPageSize", settings.pageSize);
   segSet("segShowCode", settings.showCode);
   segSet("segCodeFormat", settings.codeFormat);
+  segSet("segShowHints", settings.showHints);
+  var hintsEl = $("searchHints");
+  if (hintsEl) hintsEl.hidden = settings.showHints !== "on";
   document.querySelectorAll("#accentSwatches .swatch").forEach(function(sw){
     sw.setAttribute("aria-pressed", sw.getAttribute("data-color") === settings.accent ? "true" : "false");
   });
@@ -1678,6 +1690,7 @@ segBind("segGlyphSize","glyphSize",false);
 segBind("segPageSize","pageSize",true);
 segBind("segShowCode","showCode",false);
 segBind("segCodeFormat","codeFormat",false);
+segBind("segShowHints","showHints",false);
 $("setReset").addEventListener("click", function(){
   Object.keys(SETTINGS_DEFAULTS).forEach(function(k){ settings[k] = SETTINGS_DEFAULTS[k]; });
   state.page = 0; picker.page = 0;
@@ -2191,7 +2204,7 @@ function renderPicker(){
   $("pickGrid").innerHTML = list.map(function(it, i){
     var lab = it.jp || it.en;
     var ec = (it.cp != null && isNceBmp(it.cp)) ? " ecell" : "";
-    return '<button type="button" class="pcell'+ec+'" data-i="'+i+'" aria-label="'+escapeHTML(lab)+'をコピー">'
+    return '<button type="button" class="pcell'+ec+'" data-i="'+i+'" aria-label="'+escapeHTML(lab)+'を選択">'
       + '<span class="g">'+escapeHTML(it.dg || it.g)+'</span><span class="n">'+escapeHTML(lab)+'</span></button>';
   }).join("");
   $("pickEmpty").hidden = list.length > 0;
@@ -2221,7 +2234,6 @@ function selectPick(it, cell){
   $("pvFav").style.display = it.cp != null ? "" : "none";
   updatePvFav();
   $("pickPreview").hidden = false;
-  copyText(it.g, it.jp || it.en || it.g);
 }
 function updatePvFav(){
   var it = picker.selected;
