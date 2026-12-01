@@ -247,13 +247,22 @@
       .conv-card select{ border:1.5px solid var(--line); border-radius:9px; background:var(--bg); padding:6px 10px; }
 
       /* ---------- detail sheet ---------- */
-      .overlay{ position:fixed; inset:0; background:rgba(10,16,14,.5); z-index:60; display:flex;
-        align-items:flex-end; justify-content:center; }
+      .overlay{ position:fixed; inset:0; height:100vh; height:100dvh; background:rgba(10,16,14,.5); z-index:60; display:flex;
+        align-items:flex-end; justify-content:center; overscroll-behavior:contain; }
       .overlay[hidden]{ display:none; }
-      .sheet{ background:var(--surface); width:min(680px,100%); max-height:92vh; overflow:auto;
-        border-radius:20px 20px 0 0; padding:20px 20px 28px; box-shadow:var(--shadow); }
+      /* The sheet always fits inside the visible viewport (100dvh minus the
+         top safe area): it can never stick out past the screen, and only its
+         body scrolls — the page behind is scroll-locked while it is open. */
+      .sheet{ background:var(--surface); width:min(680px,100%); max-height:92vh;
+        max-height:min(92dvh, calc(100dvh - env(safe-area-inset-top, 0px) - 12px), 100%); overflow:hidden;
+        border-radius:20px 20px 0 0; box-shadow:var(--shadow); display:flex; flex-direction:column; }
       @media (min-width:760px){ .overlay{ align-items:center; padding:20px; } .sheet{ border-radius:20px; } }
-      .sheet-top{ display:flex; gap:18px; align-items:flex-start; }
+      /* The header row (glyph / code / close button) never scrolls: the body
+         below it is the only scroll area, so the close button stays tappable
+         no matter how far the detail content is scrolled. */
+      .sheet-top{ display:flex; gap:18px; align-items:flex-start; flex:none; padding:20px 20px 0; }
+      .sheet-body{ overflow-y:auto; overscroll-behavior:contain; min-height:0; padding:0 20px 28px;
+        padding-bottom:calc(28px + env(safe-area-inset-bottom, 0px)); }
       .big-glyph{ flex:none; width:118px; height:118px; border:1.5px solid var(--line); border-radius:16px;
         background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:64px; line-height:1;
         font-family:var(--font-glyph); font-weight:var(--glyph-weight,400); }
@@ -725,6 +734,7 @@
           </div>
           <button class="sheet-close" id="dClose" type="button" aria-label="閉じる">✕</button>
         </div>
+        <div class="sheet-body">
         <button class="btn btn-primary copy-main" id="dCopyChar" type="button">この文字をコピー</button>
         <div class="detail-websearch">
           <a class="websearch-main" id="dBrowserSearch" href="#" target="_blank" rel="noopener noreferrer">
@@ -742,6 +752,7 @@
         </div>
         <div class="info-table" id="dTable"></div>
         <p class="sheet-note" id="dNote"></p>
+        </div>
       </div>
     </div>
 
@@ -1320,6 +1331,11 @@ function openDetail(cp){
   $("dNote").textContent = note;
   updateFavBtn();
   $("overlay").hidden = false;
+  /* Scroll-lock the page behind the sheet: while the detail is open, only
+     the sheet body scrolls, so the sheet can never be pushed out of reach
+     or get stuck against the page's own scroll limit. */
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
   $("dClose").focus();
   warmGlyphFonts("detail", String(cp), (cp >= 0xD800 && cp <= 0xDFFF) ? "" : ch, function(){
     if (state.detailCp === cp && !$("overlay").hidden){
@@ -1360,7 +1376,11 @@ $("dNext").addEventListener("click", function(){ if (state.detailCp < 0x10FFFF) 
 $("dClose").addEventListener("click", closeDetail);
 $("overlay").addEventListener("click", function(e){ if (e.target === $("overlay")) closeDetail(); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("overlay").hidden) closeDetail(); });
-function closeDetail(){ $("overlay").hidden = true; }
+function closeDetail(){
+  $("overlay").hidden = true;
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
+}
 
 /* ================= favorites ================= */
 function renderFavorites(){
