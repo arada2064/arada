@@ -266,6 +266,13 @@
       .sheet-close{ margin-left:auto; flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line);
         background:var(--surface); font-size:17px; }
       .copy-main{ width:100%; margin-top:16px; padding:13px; font-size:16px; border-radius:12px; }
+      .detail-websearch{ margin-top:12px; border:1px solid var(--line); border-radius:12px; padding:12px; background:var(--surface2); }
+      .websearch-main{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+        background:var(--surface); border:1.5px solid var(--accent); color:var(--ink); border-radius:12px;
+        padding:12px; font-size:16px; font-weight:800; text-decoration:none; }
+      .websearch-main:hover{ background:var(--accent-soft); }
+      .websearch-main svg{ flex:none; color:var(--accent); }
+      .websearch-query{ margin:8px 2px 0; font-size:12.5px; color:var(--ink2); overflow-wrap:anywhere; }
       .action-row{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
       .action-row .btn{ flex:1 1 auto; }
       .fav-on{ background:var(--accent-soft) !important; border-color:var(--accent) !important; }
@@ -719,6 +726,14 @@
           <button class="sheet-close" id="dClose" type="button" aria-label="閉じる">✕</button>
         </div>
         <button class="btn btn-primary copy-main" id="dCopyChar" type="button">この文字をコピー</button>
+        <div class="detail-websearch">
+          <a class="websearch-main" id="dBrowserSearch" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <span>ブラウザで検索</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p class="websearch-query" id="dBrowserQuery"></p>
+        </div>
         <div class="action-row">
           <button class="btn" id="dFav" type="button">☆ お気に入りに追加</button>
           <button class="btn" id="dCopyAll" type="button">全情報をコピー</button>
@@ -1265,6 +1280,13 @@ function openDetail(cp){
   $("dCode").textContent = uplus(cp);
   $("dName").textContent = name || "（名称なし）";
   $("dBlockLine").textContent = blk ? ("ブロック：" + blk[3] + "（" + blk[2] + "）") : "ブロック外";
+  /* "Search in browser": opens a Google search for this character in
+     a new tab of the browser the person is using. The query is the
+     code point plus the character name (code point only when the
+     character has no name). */
+  var wsQ = name ? (uplus(cp) + " " + name) : uplus(cp);
+  $("dBrowserSearch").href = "https://www.google.com/search?q=" + encodeURIComponent(wsQ);
+  $("dBrowserQuery").textContent = "検索ワード：" + wsQ + "（使っているブラウザの新しいタブで開きます）";
   var rows = [
     ["文字", ch, ch],
     ["コードポイント", uplus(cp), uplus(cp)],
