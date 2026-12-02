@@ -281,7 +281,6 @@
         padding:12px; font-size:16px; font-weight:800; text-decoration:none; }
       .websearch-main:hover{ background:var(--accent-soft); }
       .websearch-main svg{ flex:none; color:var(--accent); }
-      .websearch-query{ margin:8px 2px 0; font-size:12.5px; color:var(--ink2); overflow-wrap:anywhere; }
       .action-row{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
       .action-row .btn{ flex:1 1 auto; }
       .fav-on{ background:var(--accent-soft) !important; border-color:var(--accent) !important; }
@@ -294,6 +293,26 @@
         font-size:12.5px; font-weight:700; min-height:2.25rem; }
       .copy-btn:hover{ border-color:var(--accent); }
       .sheet-note{ margin-top:12px; font-size:12.5px; color:var(--ink2); }
+      .note-link{ background:none; border:none; padding:0; color:var(--accent); font-weight:700; font-size:12.5px; text-decoration:underline; cursor:pointer; }
+
+      /* ---------- glyph zoom: tap the detail glyph to see the character
+         super-enlarged in the centre of the screen ---------- */
+      .big-glyph{ cursor:pointer; }
+      .big-glyph:hover{ border-color:var(--accent); }
+      .zoom-overlay{ position:fixed; inset:0; height:100vh; height:100dvh; z-index:70;
+        background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:20px; padding:24px; cursor:pointer; }
+      .zoom-overlay[hidden]{ display:none; }
+      .zoom-glyph{ font-family:var(--font-glyph); font-weight:var(--glyph-weight,400); line-height:1.1;
+        font-size:min(58vw,44vh); text-align:center; max-width:100%; }
+      .zoom-glyph.special{ font-size:min(9vw,6vh); color:var(--warn); font-weight:700; overflow-wrap:anywhere; }
+      .zoom-glyph.emoji-glyph{ font-family:var(--font-emoji); }
+      .zoom-meta{ text-align:center; }
+      .zoom-meta .zoom-code{ font-size:20px; font-weight:600; }
+      .zoom-meta .zoom-name{ font-size:14px; font-weight:700; margin-top:3px; overflow-wrap:anywhere; }
+      .zoom-close{ position:absolute; top:calc(14px + env(safe-area-inset-top, 0px)); right:14px; width:44px; height:44px;
+        border-radius:50%; border:1px solid var(--line); background:var(--surface); font-size:18px; cursor:pointer; }
+      .zoom-hint{ color:var(--ink2); font-size:12.5px; margin:0; }
       /* Anywhere a user-supplied or converted character is shown, use the full Noto glyph stack */
       .search-box input, .conv-card textarea, #convCodeOut, #convTextOut{ font-family:var(--font-glyph); }
       .info-row .v-glyph{ font-family:var(--font-glyph); font-size:20px; }
@@ -315,6 +334,12 @@
       .set-row{ padding:11px 0; border-top:1px solid var(--line); }
       .set-label{ font-weight:700; font-size:14px; margin-bottom:7px; }
       .set-desc{ font-size:12.5px; color:var(--ink2); margin-top:6px; }
+      /* ---------- notes (注意事項) card in settings ---------- */
+      .notes-card{ grid-column:1 / -1; }
+      .note-sec{ padding:11px 0; border-top:1px solid var(--line); }
+      .note-sec h3{ font-size:14px; margin:0 0 6px; }
+      .note-sec p{ margin:0 0 8px; color:var(--ink2); font-size:13px; line-height:1.8; }
+      .note-sec p:last-child{ margin-bottom:0; }
       .seg{ display:flex; gap:6px; flex-wrap:wrap; }
       .seg button{ border:1.5px solid var(--line); background:var(--bg); border-radius:9px; padding:7px 14px; font-weight:700; font-size:13.5px; }
       .seg button:hover{ border-color:var(--accent); }
@@ -489,7 +514,7 @@
             <div class="pager" id="pagerTop"></div>
             <div class="glyph-grid" id="glyphGrid" aria-live="polite"></div>
             <div class="pager" id="pagerBottom"></div>
-            <p class="sheet-note">グリフをタップすると、コードポイント・名称・各種表記とコピー操作が表示されます。グリフ表示は極力Notoフォントを優先し（端末のシステムフォントは使いません）、各文字体系に対応するNoto Sans（ゴシック体）を先に、Sansに字形がない場合のみNoto Serifで補います。Notoに字形がない文字は、ライセンスフリーのフォントで補っています。フォントは文字ごとに必要なスライス（unicode-range）だけが読み込まれる方式のため、ブロックやページを表示するたびに、そのページの文字に必要なスライスを明示的に読み込み直して再描画しています。開いた直後に□に見えても、少し待つと字形に切り替わります。漢字については、Google Fontsの言語別サブセットに加えてフル版のNoto Sans CJK JP（約16.5MBあり、拡張漢字のブロックを開いたときに読み込まれるため、表示まで少し時間がかかる場合があります）も読み込み、さらにNotoのグリフ数上限で収まらない拡張B〜Jと互換漢字を、Plangothic（遍黑體、ゴシック体）とJigmo（字雲）で補うため、CJK統合漢字・互換漢字は割り当て済みの全字が表示されます。女真文字・女真部首はAlari Xuwasun Jurchenで全字、契丹小字はNoto Serif Khitan Small Script、ドグラ文字はNoto Serif Dogra、ベリア・エルフェ文字はKedebideri、キラト・ライ文字はKanchenjungaで表示されます。小篆はLXGW Seal（開発中のフリーフォント）で一部の字（現在165字ほど）が表示され、残りは□になります。シデティック文字・トロン・シキ文字・グルン・ケマ文字・オル・オナル文字・タイ・ヨー文字は、まだ利用できるフォントが公開されていないため□になります。どのフォントにも実字形がない文字（未割り当てのコードポイント、私用領域、非文字など）も□になります。</p>
+            <p class="sheet-note">グリフをタップすると、コードポイント・名称・各種表記とコピー操作が表示されます。フォントの表示や□になる文字についての詳しい注意書きは、<button type="button" class="note-link" data-goto-notes>設定タブの「注意事項」</button>にまとめています。</p>
           </div>
         </div>
         <div class="grid-panel" id="searchGridPanel" hidden>
@@ -679,13 +704,36 @@
               <div class="set-actions"><button class="btn" id="setReset" type="button">設定を初期状態に戻す</button></div>
             </div>
           </div>
+
+          <div class="set-card notes-card" id="notesCard">
+            <h2>注意事項</h2>
+            <p>表示や保存についての詳しい注意書きを、ここにまとめています。</p>
+            <div class="note-sec">
+              <h3>フォントとグリフの表示について</h3>
+              <p>グリフ表示は極力Notoフォントを優先し（端末のシステムフォントは使いません）、各文字体系に対応するNoto Sans（ゴシック体）を先に、Sansに字形がない場合のみNoto Serifで補います。Notoに字形がない文字は、ライセンスフリーのフォントで補っています。</p>
+              <p>フォントは文字ごとに必要なスライス（unicode-range）だけが読み込まれる方式のため、ブロックやページを表示するたびに、そのページの文字に必要なスライスを明示的に読み込み直して再描画しています。開いた直後に□に見えても、少し待つと字形に切り替わります。</p>
+              <p>漢字については、Google Fontsの言語別サブセットに加えてフル版のNoto Sans CJK JP（約16.5MBあり、拡張漢字のブロックを開いたときに読み込まれるため、表示まで少し時間がかかる場合があります）も読み込み、さらにNotoのグリフ数上限で収まらない拡張B〜Jと互換漢字を、Plangothic（遍黑體、ゴシック体）とJigmo（字雲）で補うため、CJK統合漢字・互換漢字は割り当て済みの全字が表示されます。</p>
+              <p>女真文字・女真部首はAlari Xuwasun Jurchenで全字、契丹小字はNoto Serif Khitan Small Script、ドグラ文字はNoto Serif Dogra、ベリア・エルフェ文字はKedebideri、キラト・ライ文字はKanchenjungaで表示されます。小篆はLXGW Seal（開発中のフリーフォント）で一部の字（現在165字ほど）が表示され、残りは□になります。シデティック文字・トロン・シキ文字・グルン・ケマ文字・オル・オナル文字・タイ・ヨー文字は、まだ利用できるフォントが公開されていないため□になります。どのフォントにも実字形がない文字（未割り当てのコードポイント、私用領域、非文字など）も□になります。</p>
+            </div>
+            <div class="note-sec">
+              <h3>絵文字の表示について</h3>
+              <p>絵文字はGoogle Fontsの「Notoカラー絵文字」で表示しています。端末標準の絵文字（iPhoneの絵文字など）とは見た目が異なります。コピーして他のアプリに貼り付けると、貼り付け先の端末の絵文字で表示されます。肌の色（5段階）・性別・髪型・複数人の肌色の組み合わせを含む、公式リストのバリエーションをすべて収録しています。選んだ文字は「Unicode詳細」からコードポイントや各種表記も確認できます。</p>
+            </div>
+            <div class="note-sec">
+              <h3>設定とお気に入りの保存について</h3>
+              <p>設定とお気に入りはこのブラウザに保存され、次回開いたときもそのまま使えます。保存先はこの端末のブラウザ内だけです。ブラウザのサイトデータを消去すると、設定は初期状態に戻り、お気に入りも消えます。</p>
+            </div>
+            <div class="note-sec">
+              <h3>データの出典について</h3>
+              <p>Unicodeブロック構成は Unicode 18.0 の公式ブロック一覧（Blocks.txt）に基づきます。文字名（英語）は Unicode 18.0 の公式データ（UnicodeData.txt）に基づき、割り当て済みの全文字分を収録しています（ハングル・漢字・西夏文字など一部は規則生成）。名称が表示されないコードポイントは、未割り当ての予約領域など、公式に名称が定められていないものです。文字名データ © Unicode, Inc.グリフ・画面文字の表示には Noto フォント群を優先して使用し（Google Fonts の各言語フォントに加え、漢字用にフル版 Noto Sans CJK JP を読み込みます）、Noto に字形がない文字だけをライセンスフリーのフォント（Plangothic・Jigmo・Alari Xuwasun Jurchen・LXGW Seal など）で補います。端末のシステムフォントは指定していません（フォントの読み込みには通信が必要です）。</p>
+            </div>
+          </div>
         </div>
-        <p class="sheet-note" style="margin-top:12px">設定とお気に入りはこのブラウザに保存され、次回開いたときもそのまま使えます。保存先はこの端末のブラウザ内だけです。ブラウザのサイトデータを消去すると、設定は初期状態に戻り、お気に入りも消えます。</p>
       </section>
     </main>
 
     <footer>
-      Unicodeブロック構成は Unicode 18.0 の公式ブロック一覧（Blocks.txt）に基づきます。文字名（英語）は Unicode 18.0 の公式データ（UnicodeData.txt）に基づき、割り当て済みの全文字分を収録しています（ハングル・漢字・西夏文字など一部は規則生成）。名称が表示されないコードポイントは、未割り当ての予約領域など、公式に名称が定められていないものです。文字名データ © Unicode, Inc.グリフ・画面文字の表示には Noto フォント群を優先して使用し（Google Fonts の各言語フォントに加え、漢字用にフル版 Noto Sans CJK JP を読み込みます）、Noto に字形がない文字だけをライセンスフリーのフォント（Plangothic・Jigmo・Alari Xuwasun Jurchen・LXGW Seal など）で補います。端末のシステムフォントは指定していません（フォントの読み込みには通信が必要です）。
+      © 小池
     </footer>
 
     </div><!-- /unicodeApp -->
@@ -726,7 +774,7 @@
             <button class="btn" id="pvDetail" type="button">Unicode詳細</button>
           </div>
         </div>
-        <p class="sheet-note">絵文字はGoogle Fontsの「Notoカラー絵文字」で表示しています。端末標準の絵文字（iPhoneの絵文字など）とは見た目が異なります。コピーして他のアプリに貼り付けると、貼り付け先の端末の絵文字で表示されます。肌の色（5段階）・性別・髪型・複数人の肌色の組み合わせを含む、公式リストのバリエーションをすべて収録しています。選んだ文字は「Unicode詳細」からコードポイントや各種表記も確認できます。</p>
+        <p class="sheet-note">絵文字はGoogle Fontsの「Notoカラー絵文字」で表示しています。端末標準の絵文字（iPhoneの絵文字など）とは見た目が異なります。詳しい注意書きは、Unicodeモードの設定タブにある「注意事項」にまとめています。</p>
       </div>
     </div>
 
@@ -734,7 +782,7 @@
     <div class="overlay" id="overlay" hidden>
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dCode">
         <div class="sheet-top">
-          <div class="big-glyph" id="dGlyph"></div>
+          <div class="big-glyph" id="dGlyph" role="button" tabindex="0" title="タップで画面いっぱいに拡大表示" aria-label="文字を拡大表示"></div>
           <div class="sheet-title">
             <div class="code-big mono" id="dCode"></div>
             <div class="char-name" id="dName"></div>
@@ -750,7 +798,6 @@
             <span>ブラウザで検索</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <p class="websearch-query" id="dBrowserQuery"></p>
         </div>
         <div class="action-row">
           <button class="btn" id="dFav" type="button">☆ お気に入りに追加</button>
@@ -762,6 +809,17 @@
         <p class="sheet-note" id="dNote"></p>
         </div>
       </div>
+    </div>
+
+    <!-- glyph zoom: the tapped character, super-enlarged in the centre -->
+    <div class="zoom-overlay" id="zoomOverlay" hidden>
+      <button class="zoom-close" id="zoomClose" type="button" aria-label="拡大表示を閉じる">✕</button>
+      <div class="zoom-glyph" id="zoomGlyph"></div>
+      <div class="zoom-meta">
+        <div class="zoom-code mono" id="zoomCode"></div>
+        <div class="zoom-name" id="zoomName"></div>
+      </div>
+      <p class="zoom-hint">タップで閉じます</p>
     </div>
 
     <div class="toast" id="toast" role="status"></div>
@@ -1277,6 +1335,7 @@ function utf16Units(cp){
   return out.join(" ");
 }
 function openDetail(cp){
+  $("zoomOverlay").hidden = true;
   state.detailCp = cp;
   var hi = state.history.indexOf(cp);
   if (hi >= 0) state.history.splice(hi, 1);
@@ -1305,7 +1364,6 @@ function openDetail(cp){
      character has no name). */
   var wsQ = name ? (uplus(cp) + " " + name) : uplus(cp);
   $("dBrowserSearch").href = "https://www.google.com/search?q=" + encodeURIComponent(wsQ);
-  $("dBrowserQuery").textContent = "検索ワード：" + wsQ + "（使っているブラウザの新しいタブで開きます）";
   var rows = [
     ["文字", ch, ch],
     ["コードポイント", uplus(cp), uplus(cp)],
@@ -1383,12 +1441,50 @@ $("dPrev").addEventListener("click", function(){ if (state.detailCp > 0) openDet
 $("dNext").addEventListener("click", function(){ if (state.detailCp < 0x10FFFF) openDetail(state.detailCp + 1); });
 $("dClose").addEventListener("click", closeDetail);
 $("overlay").addEventListener("click", function(e){ if (e.target === $("overlay")) closeDetail(); });
-document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("overlay").hidden) closeDetail(); });
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Escape") return;
+  if (!$("zoomOverlay").hidden) closeZoom();
+  else if (!$("overlay").hidden) closeDetail();
+});
 function closeDetail(){
   $("overlay").hidden = true;
   document.documentElement.style.overflow = "";
   document.body.style.overflow = "";
 }
+
+/* ================= glyph zoom =================
+   Tapping the big glyph in the detail sheet shows the same character
+   super-enlarged in the centre of the screen, over the sheet. The zoom
+   copies the sheet glyph's text and classes, so emoji presentation
+   (Noto Color Emoji) and special-character stand-ins look the same. */
+function openZoom(){
+  if (state.detailCp == null) return;
+  var dg = $("dGlyph"), zg = $("zoomGlyph");
+  zg.textContent = dg.textContent;
+  zg.classList.toggle("special", dg.classList.contains("special"));
+  zg.classList.toggle("emoji-glyph", dg.classList.contains("emoji-glyph"));
+  $("zoomCode").textContent = $("dCode").textContent;
+  $("zoomName").textContent = $("dName").textContent;
+  $("zoomOverlay").hidden = false;
+  $("zoomClose").focus();
+}
+function closeZoom(){ $("zoomOverlay").hidden = true; }
+$("dGlyph").addEventListener("click", openZoom);
+$("dGlyph").addEventListener("keydown", function(e){
+  if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openZoom(); }
+});
+$("zoomOverlay").addEventListener("click", closeZoom);
+
+/* "注意事項" links: jump to the notes card in the settings tab (switching
+   back to Unicode mode first when the link lives in the emoji picker). */
+document.querySelectorAll("[data-goto-notes]").forEach(function(b){
+  b.addEventListener("click", function(){
+    setMode("unicode");
+    showView("settings");
+    var el = $("notesCard");
+    if (el) el.scrollIntoView({ block: "start" });
+  });
+});
 
 /* ================= favorites ================= */
 function renderFavorites(){
